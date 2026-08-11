@@ -403,6 +403,24 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
 .btn-rem-a{background:#fee2e2;color:#b91c1c;border:none;border-radius:7px;padding:4px 8px;cursor:pointer;font-size:.75rem;font-weight:700;}
 
 /* ══════════════════════════════
+   GRADE FISIOTERAPIA — SALAS INDEPENDENTES
+══════════════════════════════ */
+.fisio-horario-block{margin-bottom:16px;background:var(--white);border:2px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
+.fisio-horario-head{font-weight:800;color:var(--lilas);font-family:'Nunito',sans-serif;font-size:.95rem;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.fisio-salas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.fisio-sala-card{border:2px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:6px;transition:border-color .15s,background .15s;}
+.fisio-sala-card.ocupada{border-color:var(--ciano);background:var(--ciano-light);}
+.fisio-sala-header{font-weight:700;font-size:.8rem;color:var(--text);display:flex;align-items:center;gap:4px;}
+.fisio-sala-card input{border:2px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'Poppins',sans-serif;font-size:.8rem;outline:none;width:100%;background:var(--white);}
+.fisio-sala-card input:focus{border-color:var(--lilas);}
+.fisio-sala-card input::placeholder{color:var(--muted);}
+.fisio-status-badge{font-size:.75rem;font-weight:700;}
+.fisio-status-badge.ocupada{color:#0e9488;}
+.fisio-status-badge.disponivel{color:var(--muted);}
+.fisio-clear-btn{align-self:flex-start;background:#fee2e2;color:#b91c1c;border:none;border-radius:7px;padding:4px 10px;cursor:pointer;font-size:.72rem;font-weight:700;}
+@media(max-width:600px){.fisio-salas-grid{grid-template-columns:1fr;}}
+
+/* ══════════════════════════════
    AGENDA
 ══════════════════════════════ */
 .alerta-box{background:#fff7ed;border:2px solid #fed7aa;border-radius:12px;padding:14px 18px;margin-bottom:16px;display:none;}
@@ -4863,47 +4881,120 @@ function filtrarGradeYoga(){
   });
 }
 
-/* ── GRADE FISIOTERAPIA ── */
+/* ── GRADE FISIOTERAPIA (salas independentes) ──
+   Estrutura de dados salva no Firebase (ref "gradeFisioterapia"):
+   { "Segunda-feira": [
+       { horario:"09:00", salas:[
+           {paciente:"", fisioterapeuta:"", status:"disponivel"},  // Sala 1
+           {paciente:"", fisioterapeuta:"", status:"disponivel"},  // Sala 2
+           {paciente:"", fisioterapeuta:"", status:"disponivel"}   // Sala 3
+       ]},
+       ...
+   ], ... }
+   FISIO_NUM_SALAS controla a quantidade de salas — aumentar esse número
+   no futuro é suficiente para adicionar mais salas, sem reescrever a lógica. */
+const FISIO_NUM_SALAS=3;
+
+function salaFisioVazia(){ return {paciente:"",fisioterapeuta:"",status:"disponivel"}; }
+
+/* Garante sempre um array com FISIO_NUM_SALAS posições, migrando dados antigos
+   (formato anterior: {horario,fisioterapeuta,indicacaoClinica}) sem perder informação. */
+function normalizarSalasFisio(l){
+  if(l && Array.isArray(l.salas) && l.salas.length){
+    const salas=[];
+    for(let i=0;i<FISIO_NUM_SALAS;i++){
+      const s=l.salas[i]||salaFisioVazia();
+      salas.push({paciente:s.paciente||"",fisioterapeuta:s.fisioterapeuta||"",status:s.paciente?"ocupada":"disponivel"});
+    }
+    return salas;
+  }
+  // migração de registros antigos (sem "salas"): preserva o nome do fisioterapeuta na Sala 1
+  const salas=[salaFisioVazia(),salaFisioVazia(),salaFisioVazia()];
+  if(l && l.fisioterapeuta){ salas[0].fisioterapeuta=l.fisioterapeuta; }
+  return salas;
+}
+
 function salvarGradeFisio(){
   const data={};
-  document.querySelectorAll("table.grade-fisio-tbl[data-dia]").forEach(t=>{
-    const dia=t.dataset.dia; data[dia]=[];
-    t.querySelectorAll("tbody tr").forEach(tr=>{
-      data[dia].push({
-        horario:tr.querySelector(".horario-lbl").textContent,
-        fisioterapeuta:tr.querySelector(".fis-nome").value,
-        indicacaoClinica:tr.querySelector(".fis-indicacao").value
+  document.querySelectorAll(".fisio-dia-section[data-dia]").forEach(sec=>{
+    const dia=sec.dataset.dia; data[dia]=[];
+    sec.querySelectorAll(".fisio-horario-block").forEach(block=>{
+      const horario=block.querySelector(".horario-lbl").dataset.horario;
+      const salas=[];
+      block.querySelectorAll(".fisio-sala-card").forEach(card=>{
+        const paciente=card.querySelector(".fis-paciente").value.trim();
+        const fisioterapeuta=card.querySelector(".fis-nome").value.trim();
+        salas.push({paciente,fisioterapeuta,status:paciente?"ocupada":"disponivel"});
       });
+      data[dia].push({horario,salas});
     });
   });
   dbGrade.ref("gradeFisioterapia").set(data);
 }
 
-function criarLinhaGradeFisio(l){
-  const iSt="border:2px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'Poppins',sans-serif;font-size:.82rem;outline:none;width:100%";
-  const tr=document.createElement("tr");
-  tr.innerHTML=`<td class="horario-lbl">${l.horario}</td>
-    <td><input class="instr-inp fis-nome" placeholder="Fisioterapeuta" style="${iSt}" value="${l.fisioterapeuta||""}"></td>
-    <td><input class="instr-inp fis-indicacao" placeholder="Indicação Clínica" style="${iSt}" value="${l.indicacaoClinica||""}"></td>`;
-  tr.querySelectorAll(".instr-inp").forEach(i=>{
+/* Cria o cartão de UMA sala (independente das demais) dentro de um horário */
+function criarSalaFisioEl(sala,idx){
+  const ocupada=!!(sala.paciente&&sala.paciente.trim());
+  const card=document.createElement("div");
+  card.className="fisio-sala-card"+(ocupada?" ocupada":"");
+  card.innerHTML=`
+    <div class="fisio-sala-header">🏠 Sala ${idx+1}</div>
+    <input class="fis-paciente" placeholder="Nome do paciente">
+    <input class="fis-nome" placeholder="Fisioterapeuta responsável">
+    <div class="fisio-status-badge ${ocupada?"ocupada":"disponivel"}">${ocupada?"🟢 Ocupada":"⚪ Disponível"}</div>
+    <button type="button" class="fisio-clear-btn">Limpar sala</button>`;
+  const pacienteInp=card.querySelector(".fis-paciente");
+  const fisioInp=card.querySelector(".fis-nome");
+  const badge=card.querySelector(".fisio-status-badge");
+  pacienteInp.value=sala.paciente||"";
+  fisioInp.value=sala.fisioterapeuta||"";
+
+  function atualizarStatus(){
+    const ocup=!!pacienteInp.value.trim();
+    card.classList.toggle("ocupada",ocup);
+    badge.classList.toggle("ocupada",ocup);
+    badge.classList.toggle("disponivel",!ocup);
+    badge.textContent=ocup?"🟢 Ocupada":"⚪ Disponível";
+  }
+  [pacienteInp,fisioInp].forEach(i=>{
     i.onfocus=()=>gradeFisioTyping=true;
     i.onblur=()=>{gradeFisioTyping=false;salvarGradeFisio();};
+    i.oninput=atualizarStatus;
   });
-  return tr;
+  card.querySelector(".fisio-clear-btn").onclick=()=>{
+    pacienteInp.value="";
+    fisioInp.value="";
+    atualizarStatus();
+    salvarGradeFisio();
+  };
+  return card;
+}
+
+/* Cria o bloco de UM horário, com as N salas lado a lado (cada uma independente) */
+function criarBlocoHorarioFisio(l){
+  const block=document.createElement("div"); block.className="fisio-horario-block";
+  const head=document.createElement("div"); head.className="fisio-horario-head";
+  const lbl=document.createElement("span"); lbl.className="horario-lbl"; lbl.dataset.horario=l.horario; lbl.textContent="🕘 "+l.horario;
+  head.appendChild(lbl);
+  const grid=document.createElement("div"); grid.className="fisio-salas-grid";
+  normalizarSalasFisio(l).forEach((s,i)=>grid.appendChild(criarSalaFisioEl(s,i)));
+  block.append(head,grid);
+  return block;
 }
 
 function renderGradeFisio(data){
   if(gradeFisioTyping) return;
   const c=document.getElementById("grade_fisio_container"); c.innerHTML="";
   semana.forEach(d=>{
-    const sec=document.createElement("div"); sec.className="grade-section";
+    const sec=document.createElement("div"); sec.className="grade-section fisio-dia-section"; sec.dataset.dia=d.dia;
     const h3=document.createElement("h3"); h3.textContent=d.dia; h3.dataset.dia=d.dia;
-    const tbl=document.createElement("table"); tbl.className="grade-tbl grade-fisio-tbl"; tbl.dataset.dia=d.dia;
-    tbl.innerHTML="<thead><tr><th>Horário</th><th>Fisioterapeuta</th><th>Indicação Clínica</th></tr></thead>";
-    const tb=document.createElement("tbody");
+    sec.appendChild(h3);
     const salvos=data?.[d.dia]||[];
-    gerarHs(d.h[0],d.h[1]).forEach(h=>{const e=salvos.find(l=>l.horario===h);tb.appendChild(criarLinhaGradeFisio(e||{horario:h,fisioterapeuta:"",indicacaoClinica:""}));});
-    tbl.appendChild(tb); sec.append(h3,tbl); c.appendChild(sec);
+    gerarHs(d.h[0],d.h[1]).forEach(h=>{
+      const e=salvos.find(l=>l.horario===h);
+      sec.appendChild(criarBlocoHorarioFisio(e||{horario:h,salas:[]}));
+    });
+    c.appendChild(sec);
   });
   filtrarGradeFisio();
 }
