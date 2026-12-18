@@ -785,6 +785,135 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
   .search-bar{width:100%;margin-left:0;}
   .table-header{flex-wrap:wrap;}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   GESTÃO FINANCEIRA POR COMPETÊNCIA + CALENDÁRIO DE COLABORADORES
+   (classes com prefixo fx- — não alteram estilos existentes)
+══════════════════════════════════════════════════════════════ */
+/* Barra de competência (ano/mês) */
+.fx-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--white);border:2px solid var(--border);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+.fx-bar-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.fx-bar select,.fx-colab-ctrl select,.fx-colab-ctrl input[type=number],.fx-filtros select,.fx-filtros input[type=search],.fx-par select{
+  padding:8px 12px;border:2px solid var(--border);border-radius:10px;font-family:'Poppins',sans-serif;
+  font-size:.84rem;font-weight:600;color:var(--text);background:#fff;outline:none;cursor:pointer;min-width:0;
+}
+.fx-bar select:focus,.fx-colab-ctrl select:focus,.fx-colab-ctrl input:focus,.fx-filtros select:focus,.fx-filtros input:focus,.fx-par select:focus{border-color:var(--lilas);}
+.fx-nav-btn{width:36px;height:36px;border:2px solid var(--border);background:#fff;border-radius:10px;cursor:pointer;font-size:1.05rem;font-weight:800;color:var(--lilas);transition:all .15s;line-height:1;font-family:'Poppins',sans-serif;}
+.fx-nav-btn:hover{background:var(--lilas-light);border-color:var(--lilas-mid);}
+.fx-hoje-btn{padding:8px 14px;border:2px solid var(--ciano-mid);background:var(--ciano-light);color:#14908b;border-radius:10px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:700;transition:all .15s;}
+.fx-hoje-btn:hover{background:var(--ciano);color:#fff;border-color:var(--ciano);}
+.fx-seg{display:inline-flex;flex-wrap:wrap;background:var(--lilas-light);border-radius:12px;padding:3px;gap:2px;}
+.fx-seg button{border:none;background:transparent;padding:7px 14px;border-radius:9px;font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;}
+.fx-seg button:hover{color:var(--lilas);}
+.fx-seg button.on{background:#fff;color:var(--lilas);box-shadow:var(--shadow-sm);}
+.fx-par{display:flex;gap:8px;}
+.fx-par select{flex:1;width:100%;}
+.fx-rotulo{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.fx-dash-grupo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+
+/* Cartões de resumo */
+.fx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;}
+.fx-card{position:relative;overflow:hidden;background:var(--white);border:2px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:2px;}
+.fx-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--lilas),var(--ciano));}
+.fx-card-verde::before{background:linear-gradient(90deg,#22c55e,#16a34a);}
+.fx-card-vermelho::before{background:linear-gradient(90deg,#ef4444,#dc2626);}
+.fx-card-ciano::before{background:linear-gradient(90deg,var(--ciano),#38bdf8);}
+.fx-card-label{font-size:.66rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.fx-card-valor{font-family:'Nunito',sans-serif;font-size:1.45rem;font-weight:900;color:var(--text);line-height:1.15;word-break:break-word;}
+.fx-card-sub{font-size:.72rem;color:var(--muted);}
+
+/* Filtros, tabela e estados vazios */
+.fx-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px;border-bottom:2px solid var(--border);}
+.fx-filtros input[type=search]{flex:1;min-width:200px;cursor:text;font-weight:500;}
+.fx-contagem{margin-left:auto;font-size:.76rem;font-weight:700;color:var(--muted);}
+.fx-vazio{padding:38px 20px;text-align:center;color:var(--muted);font-size:.9rem;}
+.fx-vazio .fx-vazio-ico{display:block;font-size:2rem;margin-bottom:6px;}
+.fx-rodape{padding:12px 22px;border-top:2px solid var(--border);display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;font-size:.84rem;font-weight:700;color:var(--text);background:var(--surface);}
+.fx-rodape strong{color:var(--lilas);}
+.fx-num{white-space:nowrap;font-weight:700;}
+.fx-acoes{white-space:nowrap;}
+.fx-tab-fin th,.fx-tab-fin td{padding:11px 9px;}
+.fx-tab-fin td:first-child{min-width:120px;}
+.fx-tab-fin td{word-break:break-word;}
+.fx-tab-fin td.fx-acoes,.fx-tab-fin td.fx-num{word-break:normal;}
+.fx-tab-fin .fx-col-comp{display:none;}
+.fx-tab-fin.fx-ano .fx-col-comp{display:table-cell;}
+.fx-inl{padding:4px 6px;border:2px solid var(--border);border-radius:7px;font-family:'Poppins',sans-serif;font-size:.78rem;outline:none;background:#fff;color:var(--text);}
+.fx-inl:focus{border-color:var(--lilas);}
+.fx-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:20px;font-size:.62rem;font-weight:800;letter-spacing:.3px;vertical-align:middle;background:#fef3c7;color:#92400e;}
+.fx-tag-comp{background:var(--lilas-light);color:var(--lilas);margin-left:0;}
+.fx-vazio-erro{color:#b91c1c;}
+.fx-editando{border-color:var(--lilas)!important;box-shadow:0 0 0 3px rgba(123,92,255,.12),var(--shadow-sm)!important;}
+
+/* Registros antigos sem ano */
+.fx-legado{background:#fffbeb;border:2px solid #fde68a;border-radius:14px;margin-bottom:16px;overflow:hidden;}
+.fx-legado summary{cursor:pointer;padding:12px 16px;font-size:.84rem;font-weight:600;color:#92400e;list-style:none;}
+.fx-legado summary::-webkit-details-marker{display:none;}
+.fx-legado summary b{margin-left:6px;text-decoration:underline;}
+.fx-legado-corpo{padding:4px 16px 16px;}
+.fx-legado-corpo p{font-size:.78rem;color:#78350f;margin:0 0 12px;line-height:1.5;}
+.fx-legado-corpo .data-table{background:#fff;border-radius:10px;overflow:hidden;}
+.fx-legado-corpo select{padding:5px 8px;border:2px solid var(--border);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.78rem;}
+.fx-legado-topo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+.fx-aviso{background:var(--ciano-light);border:2px solid var(--ciano-mid);color:#0f6f6b;border-radius:12px;padding:10px 14px;font-size:.82rem;font-weight:600;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.fx-aviso button{padding:6px 12px;border:none;border-radius:8px;background:var(--ciano);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:.76rem;cursor:pointer;}
+
+/* Dashboard */
+.fx-dash-vazio{padding:46px 16px;text-align:center;color:var(--muted);font-size:.88rem;}
+.fx-dash-canvas{position:relative;height:320px;}
+.fx-cmp-tabela{width:100%;border-collapse:collapse;}
+.fx-cmp-tabela th{padding:11px 16px;text-align:right;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--surface);border-bottom:2px solid var(--border);}
+.fx-cmp-tabela th:first-child,.fx-cmp-tabela td:first-child{text-align:left;}
+.fx-cmp-tabela td{padding:12px 16px;text-align:right;font-size:.86rem;border-bottom:1px solid var(--border);white-space:nowrap;}
+.fx-cmp-tabela tr:last-child td{border-bottom:none;}
+.fx-bom{color:#16a34a;font-weight:700;}
+.fx-ruim{color:#ef4444;font-weight:700;}
+.fx-neutro{color:var(--muted);}
+
+/* Mensagem rápida */
+.fx-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:11px 20px;border-radius:12px;font-size:.84rem;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .25s;z-index:9999;max-width:90vw;text-align:center;}
+.fx-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Calendário dos colaboradores */
+.fx-colab-nav{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--white);border:2px solid var(--border);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+.fx-colab-titulo{display:flex;align-items:baseline;gap:8px;font-family:'Nunito',sans-serif;}
+.fx-colab-mes{font-size:1.5rem;font-weight:900;color:var(--lilas);}
+.fx-colab-ano{font-size:1.5rem;font-weight:700;color:var(--muted);}
+.fx-colab-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.fx-colab-ctrl input[type=number]{width:88px;cursor:text;}
+.fx-colab-scroll{max-height:68vh;overflow:auto;-webkit-overflow-scrolling:touch;}
+.colab-table thead th{position:sticky;top:0;z-index:3;}
+.colab-table thead th small{display:block;font-size:.58rem;letter-spacing:0;opacity:.75;font-weight:700;}
+.colab-table th:first-child,.colab-table td:first-child{position:sticky;left:0;z-index:2;background:var(--white);box-shadow:2px 0 0 var(--border);}
+.colab-table thead th:first-child{z-index:4;background:var(--lilas-light);}
+.colab-table tbody tr:hover td:first-child{background:var(--lilas-light);}
+.colab-table th.fx-fds{background:#e4defd;}
+.colab-table td.fx-fds{background:#faf8ff;}
+.colab-table th.fx-hoje{background:var(--ciano);color:#fff;}
+.colab-table td.fx-hoje{background:var(--ciano-light);}
+
+/* Permite que tabelas largas rolem dentro do próprio quadro (antes alargavam a página inteira no celular) */
+.main,.content{min-width:0;}
+
+@media(max-width:900px){
+  .fx-bar{padding:10px 12px;}
+  .fx-bar-nav{width:100%;}
+  .fx-bar-nav select{flex:1 1 120px;}
+  .fx-seg{width:100%;}
+  .fx-seg button{flex:1;padding:7px 8px;}
+  .fx-filtros{padding:12px;}
+  .fx-filtros select{flex:1;min-width:140px;}
+  .fx-dash-canvas{height:280px;}
+}
+@media(max-width:600px){
+  .fx-card-valor{font-size:1.2rem;}
+  .fx-colab-mes,.fx-colab-ano{font-size:1.2rem;}
+  .fx-colab-ctrl{width:100%;}
+  .fx-colab-ctrl select{flex:1;}
+  .fx-colab-scroll{max-height:62vh;}
+  .colab-table input[type=text]{min-width:74px!important;}
+  .fx-rodape{justify-content:flex-start;}
+}
 </style>
 </head>
 <body>
@@ -1396,14 +1525,31 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
       <div class="page" id="page-colaboradores">
         <div class="inner">
           <div class="colab-controls">
-            <label>Colaborador:</label>
+            <label for="colaboradorSelect">Colaborador:</label>
             <select id="colaboradorSelect"></select>
-            <button class="btn-icon-sm add" id="btnNovoColab" onclick="novoColaborador()">➕</button>
-            <button class="btn-icon-sm del" id="btnRemColab" onclick="removerColaborador()">🗑️</button>
-            <label>Mês:</label>
-            <input type="month" id="mesSelect">
+            <button class="btn-icon-sm add" id="btnNovoColab" onclick="novoColaborador()" title="Novo colaborador">➕</button>
+            <button class="btn-icon-sm del" id="btnRemColab" onclick="removerColaborador()" title="Remover colaborador">🗑️</button>
           </div>
-          <div class="wrapper-scroll">
+
+          <!-- Navegação de competência (mês/ano) -->
+          <div class="fx-colab-nav">
+            <div class="fx-colab-titulo" aria-live="polite">
+              <span class="fx-colab-mes" id="colab_tituloMes">–</span>
+              <span class="fx-colab-ano" id="colab_tituloAno">–</span>
+            </div>
+            <div class="fx-colab-ctrl">
+              <button type="button" class="fx-nav-btn" id="colab_prev" title="Mês anterior" aria-label="Mês anterior">‹</button>
+              <select id="colab_mesSel" aria-label="Mês"></select>
+              <input type="number" id="colab_anoSel" min="1900" max="2200" step="1" aria-label="Ano">
+              <button type="button" class="fx-nav-btn" id="colab_next" title="Próximo mês" aria-label="Próximo mês">›</button>
+              <button type="button" class="fx-hoje-btn" id="colab_hoje">Mês atual</button>
+            </div>
+            <!-- mantido por compatibilidade (sincronizado com os controles acima) -->
+            <input type="month" id="mesSelect" hidden>
+          </div>
+          <div class="fx-aviso" id="colab_aviso" style="display:none"></div>
+
+          <div class="wrapper-scroll fx-colab-scroll">
             <table class="colab-table">
               <thead><tr id="cabecalho"></tr></thead>
               <tbody id="corpoTabela"></tbody>
@@ -1416,7 +1562,8 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
           </div>
           <div class="resumo-bar">
             <p id="total">💰 Total do mês: R$ 0,00</p>
-            <p id="media" id="mediaColab">📊 Média salarial: R$ 0,00</p>
+            <p id="media">📊 Média salarial: R$ 0,00</p>
+            <p id="colab_info"></p>
           </div>
         </div>
       </div>
@@ -1431,6 +1578,7 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
             <!-- Aba Financeiro Yoga oculta na UI – dados preservados no Firebase -->
             <button class="fin-tab fin-tab-admin" onclick="finTab('yoga',this)" style="display:none">🧘 Financeiro Yoga</button>
             <button class="fin-tab fin-tab-admin" onclick="finTab('despesas',this)">📉 Despesas</button>
+            <button class="fin-tab fin-tab-admin" onclick="finTab('dashboard',this)">📊 Dashboard</button>
             <button class="fin-tab fin-tab-admin" onclick="finTab('croche',this)">🧶 Oficinas de Crochê</button>
             <!-- Aba Insumos oculta na UI – dados preservados no Firebase -->
             <button class="fin-tab fin-tab-admin" onclick="finTab('insumos',this)" style="display:none">📦 Insumos</button>
@@ -1438,12 +1586,36 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
 
           <!-- ──── SUB-ABA: ENTRADAS ──── -->
           <div class="fin-subpage active" id="fin-entradas">
-            <div class="form-card">
-              <h3>💰 Nova Entrada</h3>
+            <div id="fin_barra"></div>
+
+            <div class="fx-cards fin-total-admin" id="fin_resumo">
+              <div class="fx-card fx-card-verde">
+                <span class="fx-card-label" id="fin_rotuloMes">Recebido no mês</span>
+                <strong class="fx-card-valor" id="fin_totalMes">R$ 0,00</strong>
+                <span class="fx-card-sub" id="fin_subMes">0 lançamentos</span>
+              </div>
+              <div class="fx-card">
+                <span class="fx-card-label" id="fin_rotuloAno">Recebido no ano</span>
+                <strong class="fx-card-valor" id="fin_totalAno">R$ 0,00</strong>
+                <span class="fx-card-sub" id="fin_subAno">0 lançamentos</span>
+              </div>
+              <div class="fx-card fx-card-ciano">
+                <span class="fx-card-label">Ticket médio do mês</span>
+                <strong class="fx-card-valor" id="fin_ticketMes">R$ 0,00</strong>
+                <span class="fx-card-sub">por pagamento</span>
+              </div>
+            </div>
+            <details class="fx-legado fin-total-admin" id="fin_alertaLegado" style="display:none"></details>
+
+            <div class="form-card" id="fin_formCard">
+              <h3 id="fin_formTitulo">💰 Nova Entrada</h3>
               <div class="form-grid">
                 <div class="field-group">
-                  <label>Mês</label>
-                  <select id="fin_mesSelect"></select>
+                  <label>Competência (mês / ano)</label>
+                  <div class="fx-par">
+                    <select id="fin_formMes" aria-label="Mês da competência"></select>
+                    <select id="fin_formAno" aria-label="Ano da competência"></select>
+                  </div>
                 </div>
                 <div class="field-group">
                   <label>Nome do aluno</label>
@@ -1472,118 +1644,52 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
                 </div>
                 <div class="field-group">
                   <label>Valor R$</label>
-                  <input id="fin_valor" type="number" placeholder="0,00">
+                  <input id="fin_valor" type="number" step="0.01" min="0" placeholder="0,00">
                 </div>
                 <div class="field-group">
                   <label>Nº NF (opcional)</label>
                   <input id="fin_nf" placeholder="NF-0000">
                 </div>
-                <div class="form-full">
-                  <button class="btn-save" onclick="addEntrada()">Adicionar Entrada</button>
+                <div class="form-full" style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="btn-save" id="fin_btnSalvar" onclick="addEntrada()">Adicionar Entrada</button>
+                  <button class="btn-excluir-sm" id="fin_btnCancelar" onclick="finCancelarEdicao('entradas')" style="display:none">Cancelar edição</button>
                 </div>
               </div>
             </div>
-            <p class="fin-total fin-total-admin" id="fin_totalMes">Total do mês: R$ 0,00</p>
 
-            <!-- ── DASHBOARD FINANCEIRO PROFISSIONAL ── -->
-            <div class="fin-total-admin" id="finDashboardSection">
-
-              <!-- KPI CARDS -->
-              <div class="fin-kpi-grid" id="finKpiGrid">
-                <div class="fin-kpi-card fin-kpi-entrada">
-                  <div class="fin-kpi-icon">💰</div>
-                  <div class="fin-kpi-content">
-                    <div class="fin-kpi-label">Total de Entradas</div>
-                    <div class="fin-kpi-value" id="kpi_entradas">R$ 0,00</div>
-                    <div class="fin-kpi-sub" id="kpi_entradas_sub">–</div>
-                  </div>
-                </div>
-                <div class="fin-kpi-card fin-kpi-despesa">
-                  <div class="fin-kpi-icon">📉</div>
-                  <div class="fin-kpi-content">
-                    <div class="fin-kpi-label">Total de Despesas</div>
-                    <div class="fin-kpi-value" id="kpi_despesas">R$ 0,00</div>
-                    <div class="fin-kpi-sub" id="kpi_despesas_sub">–</div>
-                  </div>
-                </div>
-                <div class="fin-kpi-card fin-kpi-lucro" id="finKpiLucroCard">
-                  <div class="fin-kpi-icon">📈</div>
-                  <div class="fin-kpi-content">
-                    <div class="fin-kpi-label">Lucro Líquido</div>
-                    <div class="fin-kpi-value" id="kpi_lucro">R$ 0,00</div>
-                    <div class="fin-kpi-sub" id="kpi_lucro_sub">–</div>
-                  </div>
-                </div>
-                <div class="fin-kpi-card fin-kpi-ticket">
-                  <div class="fin-kpi-icon">💳</div>
-                  <div class="fin-kpi-content">
-                    <div class="fin-kpi-label">Ticket Médio</div>
-                    <div class="fin-kpi-value" id="kpi_ticket">R$ 0,00</div>
-                    <div class="fin-kpi-sub" id="kpi_ticket_sub">–</div>
-                  </div>
-                </div>
-                <div class="fin-kpi-card fin-kpi-count">
-                  <div class="fin-kpi-icon">👥</div>
-                  <div class="fin-kpi-content">
-                    <div class="fin-kpi-label">Pagamentos</div>
-                    <div class="fin-kpi-value" id="kpi_pagamentos">0</div>
-                    <div class="fin-kpi-sub" id="kpi_pagamentos_sub">–</div>
-                  </div>
-                </div>
-                <div class="fin-kpi-card fin-kpi-crescimento">
-                  <div class="fin-kpi-icon">📊</div>
-                  <div class="fin-kpi-content">
-                    <div class="fin-kpi-label">Crescimento</div>
-                    <div class="fin-kpi-value" id="kpi_crescimento">–</div>
-                    <div class="fin-kpi-sub" id="kpi_crescimento_sub">vs período anterior</div>
-                  </div>
-                </div>
+            <div class="table-card">
+              <div class="table-header">
+                <span class="table-title" id="fin_tituloLista">📋 Entradas</span>
+                <span class="fx-contagem" id="fin_contagem"></span>
               </div>
-
-              <!-- INDICADORES DE INTELIGÊNCIA -->
-              <div class="fin-insights" id="finInsights" style="display:none">
-                <div class="fin-insight-item" id="insight_melhor"></div>
-                <div class="fin-insight-item" id="insight_pior"></div>
-                <div class="fin-insight-item" id="insight_maior"></div>
-                <div class="fin-insight-item" id="insight_menor"></div>
+              <div class="fx-filtros">
+                <input type="search" id="fin_busca" placeholder="🔍 Buscar por nome, e-mail, CPF/CNPJ, atividade ou NF...">
+                <select id="fin_filtroAtividade" aria-label="Filtrar por atividade">
+                  <option value="">Todas as atividades</option>
+                  <option>Pilates</option><option>Yoga</option><option>Pilates/Yoga</option><option>Fisioterapia</option><option>Outros</option>
+                </select>
+                <select id="fin_filtroPagamento" aria-label="Filtrar por forma de pagamento">
+                  <option value="">Todos os pagamentos</option>
+                  <option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option>
+                </select>
+                <select id="fin_ordem" aria-label="Ordenação">
+                  <option value="recentes">Mais recentes</option>
+                  <option value="antigos">Mais antigos</option>
+                  <option value="maior">Maior valor</option>
+                  <option value="nome">Nome (A–Z)</option>
+                </select>
+                <button class="btn-icon-sm edit" id="fin_limpar" type="button">Limpar filtros</button>
               </div>
-
-              <!-- GRÁFICO MISTO -->
-              <div class="table-card" id="finChartCard" style="padding:24px;margin-bottom:16px">
-                <div class="fin-chart-header">
-                  <div>
-                    <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--text);margin:0 0 2px">📈 Desempenho Financeiro</h3>
-                    <p style="font-size:.75rem;color:var(--muted);margin:0" id="finChartSubtitle">Entradas · Despesas · Lucro</p>
-                  </div>
-                  <div class="fin-period-group">
-                    <button id="finChartBtnDia"  class="btn-chart-period" onclick="finChartPeriodo('dia')">Diário</button>
-                    <button id="finChartBtnSem"  class="btn-chart-period" onclick="finChartPeriodo('semana')">Semanal</button>
-                    <button id="finChartBtnMes"  class="btn-chart-period active-period" onclick="finChartPeriodo('mes')">Mensal</button>
-                    <button id="finChartBtnAno"  class="btn-chart-period" onclick="finChartPeriodo('ano')">Anual</button>
-                    <button id="finChartBtnCustom" class="btn-chart-period" onclick="finChartPeriodo('custom')">Período</button>
-                  </div>
-                </div>
-                <!-- Filtro de período personalizado -->
-                <div id="finCustomPeriod" style="display:none;margin:10px 0;display:none;gap:10px;flex-wrap:wrap;align-items:center">
-                  <label style="font-size:.78rem;font-weight:700;color:var(--muted)">De:</label>
-                  <input type="date" id="finCustomDe" style="padding:7px 12px;border:2px solid var(--border);border-radius:10px;font-family:'Poppins',sans-serif;font-size:.82rem;outline:none">
-                  <label style="font-size:.78rem;font-weight:700;color:var(--muted)">Até:</label>
-                  <input type="date" id="finCustomAte" style="padding:7px 12px;border:2px solid var(--border);border-radius:10px;font-family:'Poppins',sans-serif;font-size:.82rem;outline:none">
-                  <button class="btn btn-primary" style="padding:7px 16px;font-size:.8rem" onclick="renderFinChart()">Aplicar</button>
-                </div>
-                <div style="position:relative;height:320px">
-                  <canvas id="finDesempenhoChart"></canvas>
-                </div>
+              <div style="overflow-x:auto">
+                <table class="data-table fx-tab-fin" id="fin_tabelaEl">
+                  <thead><tr><th>Nome</th><th>Gmail</th><th>CPF/CNPJ</th><th>Atividade</th><th>Pagamento</th><th>Valor</th><th>Data</th><th>NF</th><th class="fx-col-comp">Competência</th><th></th></tr></thead>
+                  <tbody id="fin_tabela"></tbody>
+                </table>
               </div>
-
-            </div>
-              <table class="data-table">
-                <thead><tr><th>Nome</th><th>Gmail</th><th>CPF/CNPJ</th><th>Atividade</th><th>Pagamento</th><th>Valor</th><th>Data</th><th>NF</th><th></th></tr></thead>
-                <tbody id="fin_tabela"></tbody>
-              </table>
+              <div class="fx-vazio" id="fin_vazio" style="display:none"></div>
+              <div class="fx-rodape fin-total-admin" id="fin_rodape"></div>
             </div>
           </div>
-
           <!-- ──── SUB-ABA: FINANCEIRO YOGA ──── -->
           <div class="fin-subpage" id="fin-yoga">
             <div class="form-card">
@@ -1621,10 +1727,32 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
 
           <!-- ──── SUB-ABA: DESPESAS TOTAIS ──── -->
           <div class="fin-subpage" id="fin-despesas">
-            <div class="form-card">
-              <h3>📉 Nova Despesa</h3>
+            <div id="desp_barra"></div>
+
+            <div class="fx-cards" id="desp_resumo">
+              <div class="fx-card fx-card-vermelho">
+                <span class="fx-card-label" id="desp_rotuloMes">Despesas no mês</span>
+                <strong class="fx-card-valor" id="desp_totalMes">R$ 0,00</strong>
+                <span class="fx-card-sub" id="desp_subMes">0 lançamentos</span>
+              </div>
+              <div class="fx-card">
+                <span class="fx-card-label" id="desp_rotuloAno">Despesas no ano</span>
+                <strong class="fx-card-valor" id="desp_totalAno">R$ 0,00</strong>
+                <span class="fx-card-sub" id="desp_subAno">0 lançamentos</span>
+              </div>
+            </div>
+            <details class="fx-legado" id="desp_alertaLegado" style="display:none"></details>
+
+            <div class="form-card" id="desp_formCard">
+              <h3 id="desp_formTitulo">📉 Nova Despesa</h3>
               <div class="form-grid">
-                <div class="field-group"><label>Mês</label><select id="desp_mes"></select></div>
+                <div class="field-group">
+                  <label>Competência (mês / ano)</label>
+                  <div class="fx-par">
+                    <select id="desp_formMes" aria-label="Mês da competência"></select>
+                    <select id="desp_formAno" aria-label="Ano da competência"></select>
+                  </div>
+                </div>
                 <div class="field-group"><label>Data</label><input type="date" id="desp_data"></div>
                 <div class="field-group"><label>Nome da despesa</label><input type="text" id="desp_nome" placeholder="Ex: Aluguel, Energia..."></div>
                 <div class="field-group"><label>Categoria</label>
@@ -1641,15 +1769,16 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
                 <div class="field-group"><label>Nota Fiscal (NF)</label><input type="text" id="desp_nf" placeholder="Nº NF ou referência"></div>
                 <div class="field-group"><label>Anexar NF (arquivo)</label><input type="file" id="desp_nf_arquivo" accept=".pdf,.jpg,.jpeg,.png" style="padding:6px 0"></div>
                 <div class="field-group"><label>Valor R$</label><input type="number" id="desp_valor" placeholder="0,00" step="0.01"></div>
-                <div class="form-full">
-                  <button class="btn-save" onclick="addDespesa()">Adicionar Despesa</button>
+                <div class="form-full" style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="btn-save" id="desp_btnSalvar" onclick="addDespesa()">Adicionar Despesa</button>
+                  <button class="btn-excluir-sm" id="desp_btnCancelar" onclick="finCancelarEdicao('despesas')" style="display:none">Cancelar edição</button>
                 </div>
               </div>
             </div>
 
             <!-- Resumo de lucro -->
-            <div class="table-card" style="padding:20px;margin-bottom:0">
-              <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--text);margin-bottom:14px">📊 Resumo do Mês</h3>
+            <div class="table-card" style="padding:20px;margin-bottom:22px">
+              <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--text);margin-bottom:14px">📊 Resumo do Mês <span id="lucro_rotulo" style="font-weight:600;color:var(--muted);font-size:.85rem"></span></h3>
               <div class="lucro-grid">
                 <div class="lucro-card entradas"><small>💰 Entradas</small>R$ <span id="lucro_entradas">0,00</span></div>
                 <div class="lucro-card despesas"><small>📉 Despesas</small>R$ <span id="lucro_despesas">0,00</span></div>
@@ -1659,20 +1788,179 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
               </div>
             </div>
 
-            <p class="fin-total" id="desp_totalMes" style="margin-top:10px">Total de Despesas do mês: R$ 0,00</p>
             <div class="table-card">
               <div class="table-header">
-                <span class="table-title">📋 Despesas Cadastradas</span>
+                <span class="table-title" id="desp_tituloLista">📋 Despesas Cadastradas</span>
+                <span class="fx-contagem" id="desp_contagem"></span>
+              </div>
+              <div class="fx-filtros">
+                <input type="search" id="desp_busca" placeholder="🔍 Buscar por nome, descrição, observação ou NF...">
+                <select id="desp_filtroCentro" aria-label="Filtrar por categoria">
+                  <option value="">Todas as categorias</option>
+                  <option>Pilates/Yoga</option><option>Fisioterapia</option><option>Outros</option><option>Contas</option>
+                </select>
+                <select id="desp_ordem" aria-label="Ordenação">
+                  <option value="recentes">Mais recentes</option>
+                  <option value="antigos">Mais antigas</option>
+                  <option value="maior">Maior valor</option>
+                  <option value="nome">Nome (A–Z)</option>
+                </select>
+                <button class="btn-icon-sm edit" id="desp_limpar" type="button">Limpar filtros</button>
               </div>
               <div style="overflow-x:auto">
-                <table class="data-table">
-                  <thead><tr><th>Data</th><th>Nome</th><th>Categoria</th><th>Descrição</th><th>Observação</th><th>NF</th><th>Valor</th><th></th></tr></thead>
+                <table class="data-table fx-tab-fin" id="desp_tabelaEl">
+                  <thead><tr><th>Data</th><th>Nome</th><th>Categoria</th><th>Descrição</th><th>Observação</th><th>NF</th><th>Valor</th><th class="fx-col-comp">Competência</th><th></th></tr></thead>
                   <tbody id="desp_tabela"></tbody>
                 </table>
               </div>
+              <div class="fx-vazio" id="desp_vazio" style="display:none"></div>
+              <div class="fx-rodape" id="desp_rodape"></div>
             </div>
           </div>
 
+          <!-- ──── SUB-ABA: DASHBOARD FINANCEIRO ──── -->
+          <div class="fin-subpage" id="fin-dashboard">
+
+            <div class="fx-bar">
+              <div class="fx-seg" id="dash_visoes" role="group" aria-label="Tipo de visão">
+                <button type="button" data-visao="mensal" class="on">Mensal</button>
+                <button type="button" data-visao="anual">Anual</button>
+                <button type="button" data-visao="anos">Comparar anos</button>
+                <button type="button" data-visao="meses">Comparar meses</button>
+                <button type="button" data-visao="periodo">Período</button>
+              </div>
+            </div>
+
+            <div class="fx-bar" id="dash_filtros">
+              <!-- Mensal / Anual -->
+              <div class="fx-dash-grupo" data-for="mensal anual">
+                <button type="button" class="fx-nav-btn" id="dash_prev" title="Anterior" aria-label="Anterior">‹</button>
+                <select id="dash_mes" aria-label="Mês"></select>
+                <select id="dash_ano" aria-label="Ano"></select>
+                <button type="button" class="fx-nav-btn" id="dash_next" title="Próximo" aria-label="Próximo">›</button>
+                <button type="button" class="fx-hoje-btn" id="dash_hoje">Hoje</button>
+              </div>
+              <div class="fx-seg" id="dash_agrupar" data-for="mensal">
+                <button type="button" data-agrupar="dia" class="on">Por dia</button>
+                <button type="button" data-agrupar="semana">Por semana</button>
+              </div>
+              <!-- Comparar anos -->
+              <div class="fx-dash-grupo" data-for="anos">
+                <span class="fx-rotulo">Ano base</span><select id="dash_anoA" aria-label="Ano base"></select>
+                <span class="fx-rotulo">comparar com</span><select id="dash_anoB" aria-label="Ano comparado"></select>
+                <select id="dash_metrica" aria-label="Indicador">
+                  <option value="ent">Entradas</option>
+                  <option value="desp">Despesas</option>
+                  <option value="lucro">Lucro líquido</option>
+                </select>
+              </div>
+              <!-- Comparar meses -->
+              <div class="fx-dash-grupo" data-for="meses">
+                <span class="fx-rotulo">Mês A</span><select id="dash_mesA_m" aria-label="Mês A"></select><select id="dash_mesA_a" aria-label="Ano do mês A"></select>
+                <span class="fx-rotulo">Mês B</span><select id="dash_mesB_m" aria-label="Mês B"></select><select id="dash_mesB_a" aria-label="Ano do mês B"></select>
+              </div>
+              <!-- Período livre -->
+              <div class="fx-dash-grupo" data-for="periodo">
+                <span class="fx-rotulo">De</span>
+                <input type="date" id="finCustomDe" class="fx-inl" style="padding:7px 10px;font-size:.84rem">
+                <span class="fx-rotulo">Até</span>
+                <input type="date" id="finCustomAte" class="fx-inl" style="padding:7px 10px;font-size:.84rem">
+                <button type="button" class="btn btn-primary" id="dash_aplicar" style="padding:8px 16px;font-size:.8rem">Aplicar</button>
+              </div>
+            </div>
+
+            <div class="fx-aviso" id="dash_aviso" style="display:none"></div>
+
+                <div class="fin-kpi-grid" id="finKpiGrid">
+                  <div class="fin-kpi-card fin-kpi-entrada">
+                    <div class="fin-kpi-icon">💰</div>
+                    <div class="fin-kpi-content">
+                      <div class="fin-kpi-label">Total de Entradas</div>
+                      <div class="fin-kpi-value" id="kpi_entradas">R$ 0,00</div>
+                      <div class="fin-kpi-sub" id="kpi_entradas_sub">–</div>
+                    </div>
+                  </div>
+                  <div class="fin-kpi-card fin-kpi-despesa">
+                    <div class="fin-kpi-icon">📉</div>
+                    <div class="fin-kpi-content">
+                      <div class="fin-kpi-label">Total de Despesas</div>
+                      <div class="fin-kpi-value" id="kpi_despesas">R$ 0,00</div>
+                      <div class="fin-kpi-sub" id="kpi_despesas_sub">–</div>
+                    </div>
+                  </div>
+                  <div class="fin-kpi-card fin-kpi-lucro" id="finKpiLucroCard">
+                    <div class="fin-kpi-icon">📈</div>
+                    <div class="fin-kpi-content">
+                      <div class="fin-kpi-label">Lucro Líquido</div>
+                      <div class="fin-kpi-value" id="kpi_lucro">R$ 0,00</div>
+                      <div class="fin-kpi-sub" id="kpi_lucro_sub">–</div>
+                    </div>
+                  </div>
+                  <div class="fin-kpi-card fin-kpi-ticket">
+                    <div class="fin-kpi-icon">💳</div>
+                    <div class="fin-kpi-content">
+                      <div class="fin-kpi-label">Ticket Médio</div>
+                      <div class="fin-kpi-value" id="kpi_ticket">R$ 0,00</div>
+                      <div class="fin-kpi-sub" id="kpi_ticket_sub">–</div>
+                    </div>
+                  </div>
+                  <div class="fin-kpi-card fin-kpi-count">
+                    <div class="fin-kpi-icon">👥</div>
+                    <div class="fin-kpi-content">
+                      <div class="fin-kpi-label">Pagamentos</div>
+                      <div class="fin-kpi-value" id="kpi_pagamentos">0</div>
+                      <div class="fin-kpi-sub" id="kpi_pagamentos_sub">–</div>
+                    </div>
+                  </div>
+                  <div class="fin-kpi-card fin-kpi-crescimento">
+                    <div class="fin-kpi-icon">📊</div>
+                    <div class="fin-kpi-content">
+                      <div class="fin-kpi-label">Crescimento</div>
+                      <div class="fin-kpi-value" id="kpi_crescimento">–</div>
+                      <div class="fin-kpi-sub" id="kpi_crescimento_sub">vs período anterior</div>
+                    </div>
+                  </div>
+                </div>
+
+            <!-- COMPARATIVO (anos / meses) -->
+            <div class="table-card" id="dash_comparativo" style="display:none">
+              <div class="table-header"><span class="table-title" id="dash_cmpTitulo">Comparativo</span></div>
+              <div style="overflow-x:auto"><table class="fx-cmp-tabela" id="dash_cmpTabela"></table></div>
+            </div>
+
+            <!-- INDICADORES -->
+            <div class="fin-insights" id="finInsights" style="display:none">
+              <div class="fin-insight-item" id="insight_melhor"></div>
+              <div class="fin-insight-item" id="insight_pior"></div>
+              <div class="fin-insight-item" id="insight_maior"></div>
+              <div class="fin-insight-item" id="insight_menor"></div>
+            </div>
+
+            <!-- GRÁFICO: ENTRADAS x DESPESAS -->
+            <div class="table-card" id="finChartCard" style="padding:24px;margin-bottom:16px">
+              <div class="fin-chart-header">
+                <div>
+                  <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--text);margin:0 0 2px">📈 Desempenho Financeiro</h3>
+                  <p style="font-size:.75rem;color:var(--muted);margin:0" id="finChartSubtitle">Entradas · Despesas · Lucro</p>
+                </div>
+              </div>
+              <div class="fx-dash-canvas" id="finChartArea"><canvas id="finDesempenhoChart"></canvas></div>
+              <div class="fx-dash-vazio" id="finChartVazio" style="display:none"></div>
+            </div>
+
+            <!-- GRÁFICO: RESULTADO ACUMULADO -->
+            <div class="table-card" id="finAcumCard" style="padding:24px;margin-bottom:16px">
+              <div class="fin-chart-header">
+                <div>
+                  <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--text);margin:0 0 2px">🧮 Resultado Financeiro Acumulado</h3>
+                  <p style="font-size:.75rem;color:var(--muted);margin:0" id="finAcumSubtitle">Soma progressiva do lucro (entradas − despesas)</p>
+                </div>
+              </div>
+              <div class="fx-dash-canvas" id="finAcumArea"><canvas id="finAcumChart"></canvas></div>
+              <div class="fx-dash-vazio" id="finAcumVazio" style="display:none"></div>
+            </div>
+
+          </div>
           <!-- ──── SUB-ABA: OFICINAS DE CROCHÊ ──── -->
           <div class="fin-subpage" id="fin-croche">
             <div class="form-card">
@@ -1760,6 +2048,7 @@ table.data-table td{padding:13px 20px;font-size:.84rem;}
 
         </div>
       </div>
+      </div><!-- mantido da estrutura original: fecha .content neste ponto (as páginas seguintes ficam fora dele; não alterado para não afetar outros módulos) -->
 
       <!-- ════ GRADE DE HORÁRIOS ════ -->
       <div class="page" id="page-grade">
@@ -3649,14 +3938,66 @@ const dbSite   = fbSite.database();
 /* ══════════════════════
    COLABORADORES
 ══════════════════════ */
-let colaboradorAtual=null, mesAtual=new Date().toISOString().slice(0,7), colabDebounce=null, colabUnsub=null;
+let colaboradorAtual=null, mesAtual=colabMesLocal(), colabDebounce=null, colabUnsub=null, colabPendente=null, colabPathAtual=null, colabCopia=null;
+const COLAB_MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const COLAB_DIAS_SEM=["D","S","T","Q","Q","S","S"];
+// Mês local (evita o deslocamento de fuso do toISOString, que vira o mês à noite)
+function colabMesLocal(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
 
 function initColab(){
-  const ms=document.getElementById("mesSelect");
-  ms.value=mesAtual;
-  ms.onchange=()=>{ mesAtual=ms.value; carregarDadosColab(); };
+  colabMontarNavegacao();
+  colabSincronizarNavegacao();
   carregarColaboradores();
 }
+
+/* Navegação de mês/ano do calendário */
+function colabMontarNavegacao(){
+  const sel=document.getElementById("colab_mesSel");
+  if(!sel || sel.dataset.pronto) return;
+  sel.dataset.pronto="1";
+  COLAB_MESES.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i+1; o.textContent=m; sel.appendChild(o); });
+  const ano=document.getElementById("colab_anoSel");
+  sel.addEventListener("change",()=>colabIrPara(ano.value+"-"+String(sel.value).padStart(2,"0")));
+  ano.addEventListener("change",()=>{
+    const a=parseInt(ano.value,10);
+    if(!(a>=1900 && a<=2200)){ colabSincronizarNavegacao(); return; }
+    colabIrPara(a+"-"+String(sel.value).padStart(2,"0"));
+  });
+  document.getElementById("colab_prev").addEventListener("click",()=>colabNavegar(-1));
+  document.getElementById("colab_next").addEventListener("click",()=>colabNavegar(1));
+  document.getElementById("colab_hoje").addEventListener("click",()=>colabIrPara(colabMesLocal()));
+  document.getElementById("mesSelect").onchange=function(){ if(this.value) colabIrPara(this.value); };
+}
+function colabSincronizarNavegacao(){
+  const [a,m]=mesAtual.split("-");
+  const sel=document.getElementById("colab_mesSel"); if(!sel) return;
+  sel.value=String(+m);
+  document.getElementById("colab_anoSel").value=a;
+  document.getElementById("mesSelect").value=mesAtual;
+  document.getElementById("colab_tituloMes").textContent=COLAB_MESES[+m-1];
+  document.getElementById("colab_tituloAno").textContent=a;
+  document.getElementById("colab_hoje").style.visibility = mesAtual===colabMesLocal() ? "hidden" : "visible";
+}
+window.colabIrPara=function(ym){
+  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(ym) || +ym.slice(0,4)<1900 || +ym.slice(0,4)>2200){ colabSincronizarNavegacao(); return; }
+  colabFlush();                                  // grava o que estava pendente no mês anterior
+  mesAtual=ym;
+  colabSincronizarNavegacao();
+  carregarDadosColab();
+};
+window.colabNavegar=function(delta){
+  const [a,m]=mesAtual.split("-").map(Number);
+  colabIrPara(colabMesLocal(new Date(a,m-1+delta,1)));
+};
+function colabAviso(html){
+  const el=document.getElementById("colab_aviso"); if(!el) return;
+  el.style.display=html?"flex":"none"; el.innerHTML=html||"";
+}
+window.colabCopiarAnterior=function(){
+  if(!colabCopia || colabCopia.path!==colabPathAtual) return;
+  const c=colabCopia; colabCopia=null; colabAviso("");
+  dbColab.ref(c.path).set(c.alunos).catch(err=>console.error("Erro ao copiar alunos:",err));
+};
 
 function carregarColaboradores(){
   const sel = document.getElementById("colaboradorSelect");
@@ -3724,51 +4065,72 @@ function mesAnterior(mesISO){
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
 }
 
+function colabListaDe(val){ return Array.isArray(val)?val:Object.values(val||{}); }
+function colabInfoMes(){
+  const [ano,mes]=mesAtual.split("-").map(Number);
+  const h=new Date();
+  return {ano,mes,dias:new Date(ano,mes,0).getDate(),diaHoje:(h.getFullYear()===ano && h.getMonth()+1===mes)?h.getDate():0};
+}
+function colabNormalizar(a,nDias){
+  const d=[]; for(let i=0;i<nDias;i++) d.push(!!(a.dias&&a.dias[i]));
+  return JSON.stringify([String(a.nome||""),String(a.tipo||"Mensal"),String(a.valorBase==null?"":a.valorBase),String(a.valorExtra||""),d]);
+}
+function colabLerTela(){
+  const alunos=[];
+  document.getElementById("corpoTabela").querySelectorAll("tr").forEach(tr=>{
+    alunos.push({nome:tr.querySelector(".nome").value,tipo:tr.querySelector(".tipo").value,valorBase:tr.querySelector(".base").value,valorExtra:tr.querySelector(".extra").value,dias:[...tr.querySelectorAll("input[type=checkbox]")].map(c=>c.checked)});
+  });
+  return alunos;
+}
+// Mês limite para copiar alunos automaticamente do mês anterior (próximo mês real)
+function colabMesLimiteAutoCopia(){ const h=new Date(); return colabMesLocal(new Date(h.getFullYear(),h.getMonth()+1,1)); }
+
 function carregarDadosColab(){
+  colabFlush();
   const corpo=document.getElementById("corpoTabela");
   corpo.innerHTML="";
-  if(!colaboradorAtual){ calcularTotal(); return; }
+  colabAviso("");
+  colabCopia=null;
+  if(!colaboradorAtual){ colabPathAtual=null; calcularTotal(); return; }
   montarCabecalho();
 
   if(colabUnsub){ colabUnsub(); colabUnsub=null; }
 
-  const rPath=`colaboradores/${colaboradorAtual}/ciclos/${mesAtual}/alunos`;
+  const colab=colaboradorAtual, mes=mesAtual;
+  const rPath=`colaboradores/${colab}/ciclos/${mes}/alunos`;
+  colabPathAtual=rPath;
   const rRef=dbColab.ref(rPath);
   colabUnsub=function(){ rRef.off("value"); };
+  let primeira=true;
 
   rRef.on("value", snap=>{
-    corpo.innerHTML="";
+    if(colabPathAtual!==rPath) return;       // evento de um mês/colaborador que já saiu da tela
+    const eraPrimeira=primeira; primeira=false;
+    if(colabPendente) return;                // há edição local ainda não gravada: não sobrescrever a tela
     if(snap.exists()){
-      // Mês tem dados → renderiza normalmente
-      const val=snap.val();
-      const lista=Array.isArray(val)?val:Object.values(val);
+      colabAviso("");
+      const lista=colabListaDe(snap.val());
+      const nDias=colabInfoMes().dias;
+      const tela=colabLerTela().map(a=>colabNormalizar(a,nDias));
+      if(tela.length===lista.length && lista.every((a,i)=>colabNormalizar(a,nDias)===tela[i])){ calcularTotal(); return; } // já está igual: não redesenha (preserva foco)
+      corpo.innerHTML="";
       lista.forEach(a=>adicionarAluno(a,true));
       calcularTotal();
     } else {
-      // Mês vazio → busca mês anterior e copia alunos (sem os dias marcados)
-      const mesAnt=mesAnterior(mesAtual);
-      dbColab.ref(`colaboradores/${colaboradorAtual}/ciclos/${mesAnt}/alunos`).once("value").then(snapAnt=>{
-        if(snapAnt.exists()){
-          const val=snapAnt.val();
-          const lista=Array.isArray(val)?val:Object.values(val);
-          // Copia nome, tipo e valorBase — zera dias e extra
-          const alunosCopias=lista.map(a=>({
-            nome:a.nome||"",
-            tipo:a.tipo||"Mensal",
-            valorBase:a.valorBase||"",
-            valorExtra:"",
-            dias:[]
-          }));
-          // Salva no mês atual — NÃO renderiza aqui manualmente.
-          // O próprio listener "value" (acima) vai disparar de novo assim que
-          // o Firebase confirmar a escrita, e ele é quem preenche a tela.
-          // Renderizar aqui também causaria duplicação dos alunos.
-          rRef.set(alunosCopias).catch(err=>{
-            console.error("Erro ao copiar alunos do mês anterior:", err);
-          });
+      corpo.innerHTML="";
+      calcularTotal();
+      // Mês vazio → só na abertura do mês, oferece/copia alunos do mês anterior (sem dias marcados).
+      if(!eraPrimeira) return;               // vazio depois de editar: não ressuscitar alunos removidos
+      const mesAnt=mesAnterior(mes);
+      dbColab.ref(`colaboradores/${colab}/ciclos/${mesAnt}/alunos`).once("value").then(snapAnt=>{
+        if(colabPathAtual!==rPath || !snapAnt.exists()) return;
+        const alunosCopias=colabListaDe(snapAnt.val()).map(a=>({nome:a.nome||"",tipo:a.tipo||"Mensal",valorBase:a.valorBase||"",valorExtra:"",dias:[]}));
+        if(mes<=colabMesLimiteAutoCopia()){
+          // O próprio listener dispara de novo após a escrita e preenche a tela.
+          rRef.set(alunosCopias).catch(err=>console.error("Erro ao copiar alunos do mês anterior:",err));
         } else {
-          // Sem mês anterior também → tabela vazia
-          calcularTotal();
+          colabCopia={path:rPath,alunos:alunosCopias};
+          colabAviso(`<span>Este mês futuro ainda não tem alunos.</span><button type="button" onclick="colabCopiarAnterior()">Copiar alunos de ${COLAB_MESES[+mesAnt.slice(5)-1]}/${mesAnt.slice(0,4)}</button>`);
         }
       });
     }
@@ -3776,26 +4138,34 @@ function carregarDadosColab(){
 }
 
 function montarCabecalho(){
-  const [ano,mes]=mesAtual.split("-");
-  const dias=new Date(ano,mes,0).getDate();
+  const {ano,mes,dias,diaHoje}=colabInfoMes();
+  const ths=Array.from({length:dias},(_,i)=>{
+    const d=i+1, dow=new Date(ano,mes-1,d).getDay();
+    const cls=((dow===0||dow===6)?"fx-fds ":"")+(d===diaHoje?"fx-hoje":"");
+    return `<th class="${cls.trim()}">${d}<small>${COLAB_DIAS_SEM[dow]}</small></th>`;
+  }).join("");
   document.getElementById("cabecalho").innerHTML=
-    `<th>Aluno</th><th>Tipo</th><th>Base</th><th>Extra</th>${Array.from({length:dias},(_,i)=>`<th>${i+1}</th>`).join("")}<th>Total</th><th></th>`;
+    `<th>Aluno</th><th>Tipo</th><th>Base</th><th>Extra</th>${ths}<th>Total</th><th></th>`;
 }
 
 // Preços fixos por tipo de plano
 const PRECOS_PLANO = { "TotalPass": 7.38, "Gympass": 7.34, "Mensal": "" };
 
 window.adicionarAluno=function(data={},remoto=false){
-  const [ano,mes]=mesAtual.split("-");
-  const dias=new Date(ano,mes,0).getDate();
+  const {ano,mes,dias,diaHoje}=colabInfoMes();
+  const celulas=Array.from({length:dias},(_,i)=>{
+    const d=i+1, dow=new Date(ano,mes-1,d).getDay();
+    const cls=((dow===0||dow===6)?"fx-fds ":"")+(d===diaHoje?"fx-hoje":"");
+    return `<td class="${cls.trim()}"><input type='checkbox'></td>`;
+  }).join("");
   const tr=document.createElement("tr");
   tr.innerHTML=`<td><input type="text" class="nome" style="min-width:90px"></td>
     <td><select class="tipo" style="background:transparent;border:none;color:var(--text);font-size:.82rem;padding:3px;font-family:'Poppins',sans-serif"><option>Mensal</option><option>Gympass</option><option>TotalPass</option></select></td>
     <td><input type="number" class="base" style="width:65px"></td>
     <td><input type="number" class="extra" style="width:65px"></td>
-    ${"<td><input type='checkbox'></td>".repeat(dias)}
+    ${celulas}
     <td class="total-cell">0</td>
-    <td><button onclick="this.closest('tr').remove();salvarColab()" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:7px;padding:3px 8px;cursor:pointer">❌</button></td>`;
+    <td><button onclick="this.closest('tr').remove();salvarColab();calcularTotal()" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:7px;padding:3px 8px;cursor:pointer">❌</button></td>`;
   document.getElementById("corpoTabela").appendChild(tr);
 
   const tipoSel = tr.querySelector(".tipo");
@@ -3848,25 +4218,33 @@ window.restaurarDias=function(){
   alert("Dias restaurados com sucesso!");
 };
 
+// Grava com debounce, mas o destino (colaborador/mês) e o conteúdo são fixados NO MOMENTO da edição:
+// navegar de mês dentro do intervalo do debounce não grava no mês errado.
 function salvarColab(){
+  if(!colaboradorAtual) return;
+  colabPendente={path:`colaboradores/${colaboradorAtual}/ciclos/${mesAtual}/alunos`, alunos:colabLerTela()};
   clearTimeout(colabDebounce);
-  colabDebounce=setTimeout(()=>{
-    const alunos=[];
-    document.getElementById("corpoTabela").querySelectorAll("tr").forEach(tr=>{
-      alunos.push({nome:tr.querySelector(".nome").value,tipo:tr.querySelector(".tipo").value,valorBase:tr.querySelector(".base").value,valorExtra:tr.querySelector(".extra").value,dias:[...tr.querySelectorAll("input[type=checkbox]")].map(c=>c.checked)});
-    });
-    dbColab.ref(`colaboradores/${colaboradorAtual}/ciclos/${mesAtual}/alunos`).set(alunos);
-  },600);
+  colabDebounce=setTimeout(colabFlush,600);
 }
+function colabFlush(){
+  clearTimeout(colabDebounce); colabDebounce=null;
+  const p=colabPendente; if(!p) return;
+  colabPendente=null;
+  dbColab.ref(p.path).set(p.alunos).then(()=>{ if(typeof calcularMedia==="function") calcularMedia(); }).catch(err=>console.error("Erro ao salvar colaborador:",err));
+}
+window.addEventListener("pagehide",colabFlush);
+window.addEventListener("beforeunload",colabFlush);
 
 function calcularTotal(){
-  let tot=0;
+  let tot=0, n=0, pres=0;
   document.getElementById("corpoTabela").querySelectorAll("tr").forEach(tr=>{
     const b=+tr.querySelector(".base").value||0,e=+tr.querySelector(".extra").value||0;
     const d=tr.querySelectorAll("input[type=checkbox]:checked").length;
-    const t=(b*d)+e; tr.querySelector(".total-cell").innerText=t.toFixed(2); tot+=t;
+    const t=(b*d)+e; tr.querySelector(".total-cell").innerText=t.toFixed(2); tot+=t; n++; pres+=d;
   });
   document.getElementById("total").innerText="💰 Total do mês: R$ "+tot.toFixed(2);
+  const inf=document.getElementById("colab_info");
+  if(inf) inf.innerText=`👥 ${n} aluno${n!==1?"s":""} · ✔ ${pres} presença${pres!==1?"s":""}`;
 }
 
 function calcularMedia(){
@@ -3901,7 +4279,7 @@ document.addEventListener("DOMContentLoaded", function(){
 /* ══════════════════════════════
    FINANCEIRO – CONTROLE DE ABAS
 ══════════════════════════════ */
-let _finInit = {entradas:false, yoga:false, despesas:false, insumos:false, croche:false};
+let _finInit = {entradas:false, yoga:false, despesas:false, insumos:false, croche:false, dashboard:false};
 
 function finTab(id, btn){
   // Colaboradores só podem ver Entradas
@@ -3919,8 +4297,12 @@ function finTab(id, btn){
   if(id==="despesas"  && !_finInit.despesas){ initDespesas(); _finInit.despesas=true; }
   if(id==="insumos"   && !_finInit.insumos) { initInsumos(); _finInit.insumos=true; }
   if(id==="croche"    && !_finInit.croche)  { initCroche();  _finInit.croche=true;  }
-  // Atualiza lucro sempre que mudar aba despesas
-  if(id==="despesas") recalcularLucro();
+  if(id==="dashboard"){
+    if(!_finInit.dashboard){ initDashboardFin(); _finInit.dashboard=true; }
+    else finRenderDashboard();          // gráficos precisam da aba visível para dimensionar
+  }
+  // Atualiza o resumo de lucro ao abrir a aba de despesas
+  if(id==="despesas") finAgendarLucro();
 }
 
 function initFinanceiro(){
@@ -3928,592 +4310,923 @@ function initFinanceiro(){
   if(!_finInit.entradas){ initFin(); _finInit.entradas=true; }
 }
 
+/* ══════════════════════════════════════════════════════════════
+   FINANCEIRO – NÚCLEO DE COMPETÊNCIA (ANO / MÊS)
 
-let finCurrentRef=null;
-function initFin(){
-  const meses=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  const sel=document.getElementById("fin_mesSelect");
-  if(!sel.options.length){
-    meses.forEach(m=>{const o=document.createElement("option");o.value=o.textContent=m;sel.appendChild(o);});
-    sel.value=meses[new Date().getMonth()];
-    sel.addEventListener("change",carregarFinanceiro);
-  }
-  carregarFinanceiro();
-  // Inicia listeners em tempo real do dashboard profissional
-  initFinDashListeners();
-}
+   Estrutura no Firebase (projeto "movomentradas"):
+     • NOVOS lançamentos:  entradas/AAAA-MM/<id>  e  despesas/AAAA-MM/<id>
+     • REGISTROS ANTIGOS:  entradas/<NomeDoMês>/<id> (sem ano) — continuam
+       exatamente onde estão; nada é apagado, movido ou reescrito em massa.
 
-window.addEntrada=function(){
-  const mes=document.getElementById("fin_mesSelect").value;
-  const dados={nome:document.getElementById("fin_nome").value,gmail:document.getElementById("fin_gmail").value,cpf:document.getElementById("fin_cpf").value,atividade:document.getElementById("fin_atividade").value,pagamento:document.getElementById("fin_pagamento").value,valor:Number(document.getElementById("fin_valor").value||0),nf:document.getElementById("fin_nf").value,data:new Date().toLocaleString("pt-BR")};
-  dbFin.ref("entradas/"+mes).push(dados);
-  ["fin_nome","fin_gmail","fin_cpf","fin_valor","fin_nf"].forEach(id=>document.getElementById(id).value="");
-};
+   Como o ano de um registro antigo é descoberto (leitura apenas):
+     1) "confirmada": o registro tem o campo `competencia` (AAAA-MM) gravado
+        pelo usuário no painel de revisão ou ao editar o lançamento;
+     2) "inferida":   a data registrada no próprio lançamento cai NO MESMO mês
+        do nome do mês onde ele está guardado → o ano da data é o ano;
+     3) "pendente":   qualquer outro caso. Não recebe ano nenhum: fica fora
+        dos totais até o usuário confirmar (painel "Revisar").
+══════════════════════════════════════════════════════════════ */
+const FIN_MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const FIN_MESES_ABREV = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 
-function carregarFinanceiro(){
-  const mes=document.getElementById("fin_mesSelect").value;
-  const tabela=document.getElementById("fin_tabela");
-  const totalEl=document.getElementById("fin_totalMes");
-  tabela.innerHTML=""; totalEl.innerText="Total do mês: R$ 0,00";
-  if(finCurrentRef) finCurrentRef.off();
-  finCurrentRef=dbFin.ref("entradas/"+mes);
-  finCurrentRef.on("value",snap=>{
-    tabela.innerHTML=""; let tot=0;
-    snap.forEach(item=>{
-      const e=item.val(); tot+=Number(e.valor||0);
-      const inpStyle="padding:4px 6px;border:2px solid var(--border);border-radius:7px;font-family:'Poppins',sans-serif;font-size:.78rem;outline:none";
-      const tr=document.createElement("tr");
-      tr.innerHTML=`<td>${e.nome}</td><td>${e.gmail||""}</td><td><input style="width:110px;${inpStyle}" value="${e.cpf||""}" onchange="updateCPF('${mes}','${item.key}',this.value)"></td><td>${e.atividade}</td><td>${e.pagamento}</td><td>R$ ${Number(e.valor).toFixed(2)}</td><td>${e.data}</td>
-        <td><input style="width:80px;${inpStyle}" value="${e.nf||""}" onchange="updateNF('${mes}','${item.key}',this.value)"></td>
-        <td><button class="btn-excluir-sm" onclick="delEntrada('${mes}','${item.key}')">🗑</button></td>`;
-      tabela.appendChild(tr);
-    });
-    totalEl.innerText=`Total do mês: R$ ${tot.toFixed(2)}`;
-    // Atualiza gráfico após carregar entradas
-    carregarDadosParaGrafico();
-  });
-}
-window.updateNF=(mes,id,v)=>dbFin.ref(`entradas/${mes}/${id}`).update({nf:v});
-window.updateCPF=(mes,id,v)=>dbFin.ref(`entradas/${mes}/${id}`).update({cpf:v});
-window.delEntrada=(mes,id)=>dbFin.ref(`entradas/${mes}/${id}`).remove();
+const _finAgora = new Date();
+let finSel = {ano:_finAgora.getFullYear(), mes:_finAgora.getMonth()};        // competência selecionada (mes: 0-11)
+let finEscopo = {entradas:"mes", despesas:"mes"};                            // "mes" | "ano"
+let finFiltros = {entradas:{busca:"",atividade:"",pagamento:"",ordem:"recentes"}, despesas:{busca:"",centro:"",ordem:"recentes"}};
+let finEdicao = {entradas:null, despesas:null};                              // {id,parentKey} do lançamento em edição
+let finLegadoAberto = {entradas:false, despesas:false};
+const finStore = {entradas:[], despesas:[], pronto:{entradas:false,despesas:false}, erro:{entradas:null,despesas:null}};
+let finDashListeners = {entradas:null, despesas:null};
 
-/* ══════════════════════════════
-   DASHBOARD FINANCEIRO PROFISSIONAL
-══════════════════════════════ */
-let finChartInstance = null;
-let finChartPeriodoAtual = 'mes';
-
-// Cache real: { entradas: {mesKey: [{valor, data}, ...]}, despesas: {mesKey: [{valor, data}, ...]} }
-let finDashCache = { entradas: {}, despesas: {} };
-let finDashListeners = { entradas: null, despesas: null };
+/* ── Utilitários ── */
+const finPad = n => String(n).padStart(2,"0");
+function finKey(ano, mes0){ return ano+"-"+finPad(mes0+1); }
+function finHojeISO(){ const d=new Date(); return d.getFullYear()+"-"+finPad(d.getMonth()+1)+"-"+finPad(d.getDate()); }
+function finEsc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function finNum(v){ const n=Number(v); return isFinite(n)?n:0; }
+function finSemAcento(s){ return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase(); }
+const FIN_MESES_NORM = FIN_MESES.map(finSemAcento);
+function finIdxMesLegado(chave){ return FIN_MESES_NORM.indexOf(finSemAcento(chave)); }
+function finEhColab(){ return !!(usuarioAtual && usuarioAtual.role==="colab"); }
+function finRotuloComp(comp){ if(!comp) return "—"; const p=comp.split("-"); return FIN_MESES_ABREV[+p[1]-1]+"/"+p[0]; }
+function finFmtData(iso){ if(!iso) return "—"; const p=iso.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
 
 /* Formato de moeda */
 function fmtBRL(v){ return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-/* Converte string de data de entrada para YYYY-MM-DD */
-function parseDateEntry(str){
+function finSetText(id,val){ const el=document.getElementById(id); if(el) el.textContent=val; }
+
+let _finToastTimer=null;
+function finToast(msg){
+  let t=document.getElementById("fx_toast");
+  if(!t){ t=document.createElement("div"); t.id="fx_toast"; t.className="fx-toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(_finToastTimer); _finToastTimer=setTimeout(()=>t.classList.remove("show"),3200);
+}
+
+/* Datas: aceita "AAAA-MM-DD..." e "DD/MM/AAAA[, hh:mm:ss]" */
+function finValidarData(a,m,d){ if(m<1||m>12||d<1||d>31||a<1900||a>2200) return null; return a+"-"+finPad(m)+"-"+finPad(d); }
+function finDataISO(str){
   if(!str) return null;
-  // Ex: "22/01/2025, 10:30:00" ou "2025-01-22"
-  if(/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0,10);
-  const m = str.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-  if(m) return `${m[3]}-${m[2]}-${m[1]}`;
+  const s=String(str);
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return finValidarData(+m[1],+m[2],+m[3]);
+  m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m) return finValidarData(+m[3],+m[2],+m[1]);
   return null;
 }
-
-/* Inicializa listeners em tempo real para dashboard */
-function initFinDashListeners(){
-  const MESES_NOME = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-
-  // Listener para TODAS as entradas (todos os meses)
-  if(finDashListeners.entradas) finDashListeners.entradas.off();
-  finDashListeners.entradas = dbFin.ref("entradas");
-  finDashListeners.entradas.on("value", snap=>{
-    finDashCache.entradas = {};
-    snap.forEach(mesSnap=>{
-      const mesKey = mesSnap.key; // ex: "Janeiro", ou "2025-01"
-      if(!finDashCache.entradas[mesKey]) finDashCache.entradas[mesKey] = [];
-      mesSnap.forEach(item=>{
-        const e = item.val();
-        if(e && (e.valor||0) > 0){
-          finDashCache.entradas[mesKey].push({
-            valor: Number(e.valor||0),
-            data: parseDateEntry(e.data) || mesKey
-          });
-        }
-      });
-    });
-    atualizarDashboard();
-    renderFinChart();
-  });
-
-  // Listener para TODAS as despesas (todos os meses)
-  if(finDashListeners.despesas) finDashListeners.despesas.off();
-  finDashListeners.despesas = dbFin.ref("despesas");
-  finDashListeners.despesas.on("value", snap=>{
-    finDashCache.despesas = {};
-    snap.forEach(mesSnap=>{
-      const mesKey = mesSnap.key;
-      if(!finDashCache.despesas[mesKey]) finDashCache.despesas[mesKey] = [];
-      mesSnap.forEach(item=>{
-        const e = item.val();
-        if(e && (e.valor||0) > 0){
-          finDashCache.despesas[mesKey].push({
-            valor: Number(e.valor||0),
-            data: e.data || null // YYYY-MM-DD
-          });
-        }
-      });
-    });
-    atualizarDashboard();
-    renderFinChart();
-  });
+function finTimestamp(r){
+  if(r && typeof r.ts==="number") return r.ts;
+  const s=String((r&&r.data)||"");
+  let m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if(m) return new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+(m[6]||0)).getTime();
+  const iso=finDataISO(s);
+  if(iso){ const p=iso.split("-"); return new Date(+p[0],+p[1]-1,+p[2]).getTime(); }
+  return 0;
 }
 
-/* Normaliza chave de mês para YYYY-MM */
-function normalizaMesKey(key){
-  if(!key) return null;
-  if(/^\d{4}-\d{2}$/.test(key)) return key; // já é YYYY-MM
-  // Converte nome do mês
-  const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  const idx = MESES.indexOf(key);
-  if(idx>=0){
-    const ano = new Date().getFullYear();
-    return `${ano}-${String(idx+1).padStart(2,"0")}`;
-  }
-  return null;
-}
-
-/* Agrupa todos os registros em { "YYYY-MM-DD": valor } por tipo */
-function agruparPorData(tipo){
-  const cache = finDashCache[tipo];
-  const resultado = {};
-  Object.entries(cache).forEach(([mesKey, itens])=>{
-    itens.forEach(item=>{
-      let dataISO = item.data;
-      // Se a data já é YYYY-MM-DD
-      if(!dataISO || !/^\d{4}-\d{2}-\d{2}$/.test(dataISO)){
-        // Tenta normalizar pelo mês
-        const mk = normalizaMesKey(mesKey);
-        dataISO = mk ? mk+"-01" : null;
-      }
-      if(!dataISO) return;
-      resultado[dataISO] = (resultado[dataISO]||0) + item.valor;
-    });
-  });
-  return resultado;
-}
-
-/* Soma total de um tipo */
-function somaTotal(tipo){
-  let t = 0;
-  Object.values(finDashCache[tipo]).forEach(itens=>itens.forEach(i=>t+=i.valor));
-  return t;
-}
-
-/* Soma total de um tipo no período selecionado */
-function somaPeriodo(tipo, de, ate){
-  let t = 0;
-  const por_data = agruparPorData(tipo);
-  Object.entries(por_data).forEach(([d,v])=>{
-    if(d >= de && d <= ate) t+=v;
-  });
-  return t;
-}
-
-/* Contagem de entradas no período */
-function contarPagamentos(de, ate){
-  let c = 0;
-  Object.entries(finDashCache.entradas).forEach(([mesKey, itens])=>{
-    itens.forEach(item=>{
-      let dataISO = item.data;
-      if(!dataISO || !/^\d{4}-\d{2}-\d{2}$/.test(dataISO)){
-        const mk = normalizaMesKey(mesKey); dataISO = mk ? mk+"-01" : null;
-      }
-      if(dataISO && dataISO >= de && dataISO <= ate) c++;
-    });
-  });
-  return c;
-}
-
-/* Calcula o período atual e anterior conforme filtro */
-function calcularPeriodos(){
-  const hoje = new Date();
-  const p = finChartPeriodoAtual;
-  let de, ate, deAnt, ateAnt;
-  if(p==='dia'){
-    const d = hoje.toISOString().slice(0,10);
-    const ant = new Date(hoje); ant.setDate(ant.getDate()-1);
-    de=ate=d; deAnt=ateAnt=ant.toISOString().slice(0,10);
-  } else if(p==='semana'){
-    const dow = hoje.getDay();
-    const ini = new Date(hoje); ini.setDate(hoje.getDate()-dow);
-    const fim = new Date(ini); fim.setDate(ini.getDate()+6);
-    de=ini.toISOString().slice(0,10); ate=fim.toISOString().slice(0,10);
-    const iniAnt = new Date(ini); iniAnt.setDate(ini.getDate()-7);
-    const fimAnt = new Date(fim); fimAnt.setDate(fim.getDate()-7);
-    deAnt=iniAnt.toISOString().slice(0,10); ateAnt=fimAnt.toISOString().slice(0,10);
-  } else if(p==='mes'){
-    de=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}-01`;
-    const fimMes = new Date(hoje.getFullYear(), hoje.getMonth()+1, 0);
-    ate=fimMes.toISOString().slice(0,10);
-    const antMes = new Date(hoje.getFullYear(), hoje.getMonth()-1, 1);
-    const antFim = new Date(hoje.getFullYear(), hoje.getMonth(), 0);
-    deAnt=antMes.toISOString().slice(0,10); ateAnt=antFim.toISOString().slice(0,10);
-  } else if(p==='ano'){
-    de=`${hoje.getFullYear()}-01-01`; ate=`${hoje.getFullYear()}-12-31`;
-    deAnt=`${hoje.getFullYear()-1}-01-01`; ateAnt=`${hoje.getFullYear()-1}-12-31`;
-  } else if(p==='custom'){
-    de=document.getElementById("finCustomDe")?.value||`${hoje.getFullYear()}-01-01`;
-    ate=document.getElementById("finCustomAte")?.value||hoje.toISOString().slice(0,10);
-    deAnt=de; ateAnt=ate; // período anterior não calculado para custom
+/* ── Normalização de um lançamento (novo ou antigo) ── */
+function finNormalizar(tipo, parentKey, id, r){
+  const dataISO = finDataISO(r.data);
+  const rec = {id, tipo, parentKey, raw:r, valor:finNum(r.valor), dataISO, comp:null, estado:"pendente",
+               legacy:false, mesIdxLegado:-1, sugestaoAno:null, dia:null};
+  if(/^\d{4}-(0[1-9]|1[0-2])$/.test(parentKey)){
+    rec.comp=parentKey; rec.estado="confirmada";
   } else {
-    de=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}-01`;
-    ate=hoje.toISOString().slice(0,10);
-    deAnt=de; ateAnt=ate;
+    rec.legacy=true;
+    const idx=finIdxMesLegado(parentKey);
+    rec.mesIdxLegado=idx;
+    if(typeof r.competencia==="string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(r.competencia)){
+      rec.comp=r.competencia; rec.estado="confirmada";
+    } else if(idx>=0 && dataISO && +dataISO.slice(5,7)===idx+1){
+      rec.comp=dataISO.slice(0,7); rec.estado="inferida";
+    } else if(idx>=0 && dataISO){
+      rec.sugestaoAno=+dataISO.slice(0,4);      // só uma sugestão; nada é atribuído
+    }
   }
-  return {de,ate,deAnt,ateAnt};
+  if(rec.comp){
+    const p=rec.comp.split("-"); const ult=new Date(+p[0],+p[1],0).getDate();
+    const ini=rec.comp+"-01", fim=rec.comp+"-"+finPad(ult);
+    rec.dia = !dataISO ? ini : (dataISO<ini ? ini : (dataISO>fim ? fim : dataISO));
+  }
+  if(tipo==="despesas"){ rec.ord=dataISO?finTimestamp({data:dataISO}):0; rec.ord2=finTimestamp({ts:r.ts,data:r.criadoEm}); }
+  else { rec.ord=finTimestamp(r); rec.ord2=0; }
+  return rec;
+}
+function finCmpCron(a,b){ return (a.ord-b.ord) || (a.ord2-b.ord2) || (a.id<b.id?-1:(a.id>b.id?1:0)); }
+
+/* ── Seletores de dados ── */
+function finDoMes(lista, ano, mes0){ const k=finKey(ano,mes0); return lista.filter(r=>r.comp===k); }
+function finDoAno(lista, ano){ const p=ano+"-"; return lista.filter(r=>r.comp && r.comp.indexOf(p)===0); }
+function finSoma(lista){ let t=0; lista.forEach(r=>{ t+=r.valor; }); return t; }
+function finPendentes(tipo){ return finStore[tipo].filter(r=>r.estado==="pendente"); }
+
+/* ── Listeners em tempo real (um por tipo, sem duplicar) ── */
+function finLerNo(tipo, snap){
+  const lista=[];
+  snap.forEach(mesSnap=>{
+    const pk=mesSnap.key;
+    mesSnap.forEach(item=>{
+      const v=item.val();
+      if(v && typeof v==="object" && !Array.isArray(v)) lista.push(finNormalizar(tipo,pk,item.key,v));
+    });
+  });
+  return lista;
+}
+function initFinDashListeners(){
+  ["entradas","despesas"].forEach(tipo=>{
+    if(finDashListeners[tipo]) return;            // já ativo: evita listener duplicado
+    const ref=dbFin.ref(tipo);
+    const cb=snap=>{ finStore[tipo]=finLerNo(tipo,snap); finStore.pronto[tipo]=true; finStore.erro[tipo]=null; finAoMudarDados(); };
+    const errCb=err=>{ console.error("Erro ao ler "+tipo+":",err); finStore.erro[tipo]=(err&&err.message)||"erro"; finAoMudarDados(); };
+    ref.on("value",cb,errCb);
+    finDashListeners[tipo]={ref,cb};
+  });
 }
 
-/* Atualiza KPI cards */
-function atualizarDashboard(){
-  const {de,ate,deAnt,ateAnt} = calcularPeriodos();
-
-  const ent = somaPeriodo('entradas',de,ate);
-  const desp = somaPeriodo('despesas',de,ate);
-  const lucro = ent - desp;
-  const pags = contarPagamentos(de,ate);
-  const ticket = pags > 0 ? ent/pags : 0;
-
-  const entAnt = somaPeriodo('entradas',deAnt,ateAnt);
-  const crescimento = entAnt > 0 ? ((ent - entAnt)/entAnt*100) : (ent>0?100:0);
-
-  // KPI Values
-  setText("kpi_entradas", fmtBRL(ent));
-  setText("kpi_despesas", fmtBRL(desp));
-  setText("kpi_lucro", fmtBRL(lucro));
-  setText("kpi_ticket", fmtBRL(ticket));
-  setText("kpi_pagamentos", pags);
-  const cres = crescimento.toFixed(1);
-  const arrow = crescimento>=0?"⬆":"⬇";
-  const cor = crescimento>=0?"color:#16a34a":"color:#ef4444";
-  const kpiCresc = document.getElementById("kpi_crescimento");
-  if(kpiCresc) kpiCresc.innerHTML=`<span style="${cor}">${arrow} ${Math.abs(cres)}%</span>`;
-
-  // Lucro card color
-  const lCard = document.getElementById("finKpiLucroCard");
-  if(lCard){
-    lCard.classList.remove("positivo","negativo");
-    lCard.classList.add(lucro>=0?"positivo":"negativo");
-  }
-
-  // Sub texts
-  setText("kpi_entradas_sub", `${pags} pagamento${pags!==1?"s":""}`);
-  setText("kpi_despesas_sub", `${de.slice(0,7)} → ${ate.slice(0,7)}`);
-  setText("kpi_lucro_sub", lucro>=0?"▲ Resultado positivo":"▼ Resultado negativo");
-  setText("kpi_ticket_sub", pags>0?`Média de ${pags} pag.`:"Nenhum pagamento");
-  setText("kpi_pagamentos_sub", `${de} → ${ate}`);
-
-  // Insights
-  atualizarInsights(de, ate);
+let _finRenderTimer=null;
+function finAoMudarDados(){
+  clearTimeout(_finRenderTimer);
+  _finRenderTimer=setTimeout(()=>{
+    finSincronizarBarras();
+    finRenderEntradas();
+    finRenderDespesas();
+    finRenderDashboard();
+    finAgendarLucro();
+  },30);
 }
 
-function setText(id,val){const el=document.getElementById(id);if(el)el.textContent=val;}
+/* ── Seleção de ano/mês (compartilhada por Entradas e Despesas) ── */
+function finPreencherAnos(sel, valor){
+  if(!sel) return;
+  const hoje=new Date().getFullYear();
+  const anos=[hoje-5, hoje+10, valor];
+  finStore.entradas.concat(finStore.despesas).forEach(r=>{ if(r.comp) anos.push(+r.comp.slice(0,4)); });
+  const min=Math.min.apply(null,anos), max=Math.max.apply(null,anos);
+  const chave=min+"-"+max;
+  if(sel.dataset.faixa!==chave){
+    sel.innerHTML="";
+    for(let a=min;a<=max;a++){ const o=document.createElement("option"); o.value=a; o.textContent=a; sel.appendChild(o); }
+    sel.dataset.faixa=chave;
+  }
+  sel.value=String(valor);
+}
+function finPreencherMeses(sel){
+  if(!sel || sel.options.length) return;
+  FIN_MESES.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=m; sel.appendChild(o); });
+}
 
-function atualizarInsights(de,ate){
-  const porData = agruparPorData('entradas');
-  const entradasPeriodo = Object.entries(porData).filter(([d])=>d>=de&&d<=ate);
-  const ins = document.getElementById("finInsights");
-  if(!ins||!entradasPeriodo.length){if(ins)ins.style.display="none";return;}
-  ins.style.display="grid";
+const FIN_BARRAS = {
+  entradas:{container:"fin_barra", idMes:"fin_mesSelect", idAno:"fin_anoSelect"},
+  despesas:{container:"desp_barra", idMes:"desp_mes", idAno:"desp_ano"}
+};
 
-  // Melhor e pior dia/período
-  const sorted = [...entradasPeriodo].sort((a,b)=>b[1]-a[1]);
-  const melhor = sorted[0];
-  const pior   = sorted[sorted.length-1];
+function finMontarBarra(tipo){
+  const cfg=FIN_BARRAS[tipo];
+  const el=document.getElementById(cfg.container);
+  if(!el || el.dataset.pronto) return;
+  el.dataset.pronto="1";
+  el.innerHTML=
+   `<div class="fx-bar">
+      <div class="fx-bar-nav" role="group" aria-label="Competência">
+        <button type="button" class="fx-nav-btn" data-act="ano-" title="Ano anterior" aria-label="Ano anterior">«</button>
+        <button type="button" class="fx-nav-btn" data-act="mes-" title="Mês anterior" aria-label="Mês anterior">‹</button>
+        <select id="${cfg.idMes}" aria-label="Mês"></select>
+        <select id="${cfg.idAno}" aria-label="Ano"></select>
+        <button type="button" class="fx-nav-btn" data-act="mes+" title="Próximo mês" aria-label="Próximo mês">›</button>
+        <button type="button" class="fx-nav-btn" data-act="ano+" title="Próximo ano" aria-label="Próximo ano">»</button>
+        <button type="button" class="fx-hoje-btn" data-act="hoje">Mês atual</button>
+      </div>
+      <div class="fx-seg" role="group" aria-label="Período exibido">
+        <button type="button" data-escopo="mes">Mês</button>
+        <button type="button" data-escopo="ano">Ano todo</button>
+      </div>
+    </div>`;
+  finPreencherMeses(document.getElementById(cfg.idMes));
+  el.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.act) finNavegar(b.dataset.act);
+    else if(b.dataset.escopo){ finEscopo[tipo]=b.dataset.escopo; finSincronizarBarras(); (tipo==="entradas"?finRenderEntradas:finRenderDespesas)(); }
+  });
+  document.getElementById(cfg.idMes).addEventListener("change",e=>finSetCompetencia(finSel.ano,+e.target.value));
+  document.getElementById(cfg.idAno).addEventListener("change",e=>finSetCompetencia(+e.target.value,finSel.mes));
+}
 
-  const fmtD2 = d=>{ const p=d.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; };
+function finNavegar(act){
+  let {ano,mes}=finSel;
+  if(act==="ano-") ano--; else if(act==="ano+") ano++;
+  else if(act==="mes-"){ mes--; if(mes<0){mes=11;ano--;} }
+  else if(act==="mes+"){ mes++; if(mes>11){mes=0;ano++;} }
+  else if(act==="hoje"){ const h=new Date(); ano=h.getFullYear(); mes=h.getMonth(); }
+  finSetCompetencia(ano,mes);
+}
 
-  setInsight("insight_melhor","🏆","Maior faturamento",`${fmtD2(melhor[0])}: <strong>${fmtBRL(melhor[1])}</strong>`);
-  setInsight("insight_pior","⚠️","Menor faturamento",`${fmtD2(pior[0])}: <strong>${fmtBRL(pior[1])}</strong>`);
+function finSincronizarBarras(){
+  Object.keys(FIN_BARRAS).forEach(tipo=>{
+    const cfg=FIN_BARRAS[tipo];
+    const sm=document.getElementById(cfg.idMes), sa=document.getElementById(cfg.idAno);
+    if(!sm||!sa) return;
+    sm.value=String(finSel.mes); finPreencherAnos(sa,finSel.ano);
+    const bar=document.getElementById(cfg.container);
+    if(bar) bar.querySelectorAll("[data-escopo]").forEach(b=>b.classList.toggle("on",b.dataset.escopo===finEscopo[tipo]));
+  });
+  finPopularFormularios(false);
+}
 
-  // Mês com maior e menor faturamento
-  const porMes = {};
-  entradasPeriodo.forEach(([d,v])=>{ const m=d.slice(0,7); porMes[m]=(porMes[m]||0)+v; });
-  const meses = Object.entries(porMes).sort((a,b)=>b[1]-a[1]);
-  if(meses.length>0){
-    const NOME_MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-    const fmtMes=m=>{ const p=m.split("-"); return NOME_MES[parseInt(p[1])-1]+"/"+p[0].slice(2); };
-    setInsight("insight_maior","📈","Melhor mês",`${fmtMes(meses[0][0])}: <strong>${fmtBRL(meses[0][1])}</strong>`);
-    if(meses.length>1)
-      setInsight("insight_menor","📉","Pior mês",`${fmtMes(meses[meses.length-1][0])}: <strong>${fmtBRL(meses[meses.length-1][1])}</strong>`);
+function finSetCompetencia(ano, mes0){
+  if(!(ano>=1900 && ano<=2200) || !(mes0>=0 && mes0<=11)) return;
+  finSel={ano,mes:mes0};
+  finSincronizarBarras();
+  finPopularFormularios(true);
+  finRenderEntradas(); finRenderDespesas(); finAgendarLucro();
+}
+
+/* Competência dos formulários: acompanha a barra enquanto não houver edição */
+function finPopularFormularios(forcar){
+  [["fin_formMes","fin_formAno","entradas"],["desp_formMes","desp_formAno","despesas"]].forEach(([idM,idA,tipo])=>{
+    const sm=document.getElementById(idM), sa=document.getElementById(idA);
+    if(!sm||!sa) return;
+    finPreencherMeses(sm);
+    const semAno = !sa.options.length;
+    if(finEdicao[tipo]){ finPreencherAnos(sa,+sa.value||finSel.ano); return; }
+    if(forcar || semAno || sa.dataset.manual!=="1"){ sm.value=String(finSel.mes); finPreencherAnos(sa,finSel.ano); sa.dataset.manual=""; }
+  });
+}
+
+/* ══════════════════════════════
+   ENTRADAS
+══════════════════════════════ */
+function initFin(){
+  _finInit.entradas=true;
+  finMontarBarra("entradas");
+  finPopularFormularios(true);
+  finLigarEventosEntradas();
+  initFinDashListeners();
+  finSincronizarBarras();
+  finRenderEntradas();
+}
+
+function finLigarEventosEntradas(){
+  const tb=document.getElementById("fin_tabela");
+  if(!tb || tb.dataset.ligado) return;
+  tb.dataset.ligado="1";
+  tb.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-act]"); if(!b) return;
+    const tr=b.closest("tr");
+    if(b.dataset.act==="editar") finEditar("entradas",tr.dataset.parent,tr.dataset.id);
+    if(b.dataset.act==="excluir") finExcluir("entradas",tr.dataset.parent,tr.dataset.id);
+  });
+  tb.addEventListener("change",e=>{
+    const inp=e.target.closest(".fx-inl"); if(!inp) return;
+    const tr=inp.closest("tr"), campo=inp.dataset.campo;
+    if(campo!=="cpf" && campo!=="nf") return;
+    const up={}; up[campo]=inp.value;
+    dbFin.ref(`entradas/${tr.dataset.parent}/${tr.dataset.id}`).update(up).catch(err=>alert("Erro ao salvar: "+err.message));
+  });
+  const ligarFiltro=(id,chave,ev)=>{ const el=document.getElementById(id); if(el) el.addEventListener(ev,()=>{ finFiltros.entradas[chave]=el.value; finRenderEntradas(); }); };
+  ligarFiltro("fin_busca","busca","input"); ligarFiltro("fin_filtroAtividade","atividade","change");
+  ligarFiltro("fin_filtroPagamento","pagamento","change"); ligarFiltro("fin_ordem","ordem","change");
+  document.getElementById("fin_limpar").addEventListener("click",()=>{
+    finFiltros.entradas={busca:"",atividade:"",pagamento:"",ordem:"recentes"};
+    ["fin_busca","fin_filtroAtividade","fin_filtroPagamento"].forEach(id=>document.getElementById(id).value="");
+    document.getElementById("fin_ordem").value="recentes";
+    finRenderEntradas();
+  });
+  const fm=document.getElementById("fin_formAno"); if(fm) fm.addEventListener("change",()=>{ fm.dataset.manual="1"; });
+  const fm2=document.getElementById("fin_formMes"); if(fm2) fm2.addEventListener("change",()=>{ document.getElementById("fin_formAno").dataset.manual="1"; });
+  finLigarPendentes("entradas","fin_alertaLegado");
+}
+
+function finOrdenar(lista, ordem, campoNome){
+  const l=lista.slice();
+  if(ordem==="antigos") l.sort(finCmpCron);
+  else if(ordem==="maior") l.sort((a,b)=>b.valor-a.valor || finCmpCron(b,a));
+  else if(ordem==="nome") l.sort((a,b)=>finSemAcento(a.raw[campoNome]).localeCompare(finSemAcento(b.raw[campoNome]),"pt-BR") || finCmpCron(a,b));
+  else l.sort((a,b)=>finCmpCron(b,a));
+  return l;
+}
+function finBusca(r, termo, campos){
+  if(!termo) return true;
+  const t=finSemAcento(termo);
+  return campos.some(c=>finSemAcento(r.raw[c]).indexOf(t)>=0);
+}
+
+/* Estado vazio / carregando / erro */
+function finMostrarVazio(elId, tabelaEl, tipo, temFiltro, escopo){
+  const v=document.getElementById(elId), t=document.getElementById(tabelaEl);
+  if(finStore.erro[tipo]){ v.style.display=""; v.innerHTML=`<span class="fx-vazio-ico">⚠️</span><span class="fx-vazio-erro">Não foi possível carregar os lançamentos (${finEsc(finStore.erro[tipo])}).</span>`; t.style.display="none"; return true; }
+  if(!finStore.pronto[tipo]){ v.style.display=""; v.innerHTML=`<span class="fx-vazio-ico">⏳</span>Carregando lançamentos...`; t.style.display="none"; return true; }
+  return false;
+}
+
+function finRenderEntradas(){
+  const tb=document.getElementById("fin_tabela");
+  if(!tb || !_finInit.entradas) return;
+  const {ano,mes}=finSel, escopo=finEscopo.entradas;
+  const todos=finStore.entradas;
+  const doMes=finDoMes(todos,ano,mes), doAno=finDoAno(todos,ano);
+  const totMes=finSoma(doMes), totAno=finSoma(doAno);
+
+  // Cartões de resumo
+  finSetText("fin_rotuloMes","Recebido em "+FIN_MESES[mes]+"/"+ano);
+  finSetText("fin_rotuloAno","Recebido em "+ano);
+  finSetText("fin_totalMes",fmtBRL(totMes));
+  finSetText("fin_totalAno",fmtBRL(totAno));
+  finSetText("fin_subMes",doMes.length+" lançamento"+(doMes.length!==1?"s":""));
+  finSetText("fin_subAno",doAno.length+" lançamento"+(doAno.length!==1?"s":""));
+  const pagMes=doMes.filter(r=>r.valor>0);
+  finSetText("fin_ticketMes",fmtBRL(pagMes.length?finSoma(pagMes)/pagMes.length:0));
+
+  finRenderPendentes("entradas","fin_alertaLegado");
+
+  const tabela=document.getElementById("fin_tabelaEl");
+  tabela.classList.toggle("fx-ano",escopo==="ano");
+  finSetText("fin_tituloLista", escopo==="ano" ? "📋 Entradas de "+ano : "📋 Entradas de "+FIN_MESES[mes]+"/"+ano);
+
+  const vazioEl=document.getElementById("fin_vazio");
+  if(finMostrarVazio("fin_vazio","fin_tabelaEl","entradas")){ tb.innerHTML=""; finSetText("fin_contagem",""); document.getElementById("fin_rodape").innerHTML=""; return; }
+
+  const f=finFiltros.entradas;
+  const base = escopo==="ano" ? doAno : doMes;
+  let lista=base.filter(r=>
+    finBusca(r,f.busca,["nome","gmail","cpf","atividade","pagamento","nf"]) &&
+    (!f.atividade || r.raw.atividade===f.atividade) && (!f.pagamento || r.raw.pagamento===f.pagamento));
+  lista=finOrdenar(lista,f.ordem,"nome");
+
+  tb.innerHTML=lista.map(r=>{
+    const e=r.raw;
+    const tag = r.estado==="inferida" ? `<span class="fx-tag" title="Registro antigo: o ano foi deduzido pela data do lançamento">legado</span>` : "";
+    return `<tr data-id="${finEsc(r.id)}" data-parent="${finEsc(r.parentKey)}">
+      <td>${finEsc(e.nome)}${tag}</td><td>${finEsc(e.gmail)}</td>
+      <td><input class="fx-inl" data-campo="cpf" style="width:112px" value="${finEsc(e.cpf)}" aria-label="CPF/CNPJ"></td>
+      <td>${finEsc(e.atividade)}</td><td>${finEsc(e.pagamento)}</td>
+      <td class="fx-num">${fmtBRL(r.valor)}</td><td title="${finEsc(e.data)}">${finFmtData(r.dataISO)}</td>
+      <td><input class="fx-inl" data-campo="nf" style="width:74px" value="${finEsc(e.nf)}" aria-label="Nota fiscal"></td>
+      <td class="fx-col-comp"><span class="fx-tag fx-tag-comp">${finRotuloComp(r.comp)}</span></td>
+      <td class="fx-acoes"><button class="btn-editar-sm" data-act="editar" title="Editar">✏️</button><button class="btn-excluir-sm" data-act="excluir" title="Excluir">🗑</button></td></tr>`;
+  }).join("");
+
+  const temFiltro = !!(f.busca||f.atividade||f.pagamento);
+  tabela.style.display = lista.length ? "" : "none";
+  vazioEl.style.display = lista.length ? "none" : "";
+  if(!lista.length){
+    vazioEl.innerHTML = temFiltro
+      ? `<span class="fx-vazio-ico">🔎</span>Nenhum lançamento encontrado com os filtros atuais.`
+      : `<span class="fx-vazio-ico">🗂️</span>Nenhuma entrada registrada em ${escopo==="ano"?ano:FIN_MESES[mes]+"/"+ano}.`;
+  }
+  finSetText("fin_contagem", lista.length+(lista.length!==base.length?" de "+base.length:"")+" lançamento"+(base.length!==1?"s":""));
+  document.getElementById("fin_rodape").innerHTML = lista.length ? `<span>Total exibido: <strong>${fmtBRL(finSoma(lista))}</strong></span>` : "";
+}
+
+/* Formulário de entrada: criar ou salvar edição */
+window.addEntrada=function(){
+  const g=id=>document.getElementById(id);
+  const ano=+g("fin_formAno").value, mes0=+g("fin_formMes").value;
+  if(!(ano>=1900 && ano<=2200)){ alert("Selecione o ano da competência."); return; }
+  const campos={
+    nome:g("fin_nome").value.trim(), gmail:g("fin_gmail").value.trim(), cpf:g("fin_cpf").value.trim(),
+    atividade:g("fin_atividade").value, pagamento:g("fin_pagamento").value,
+    valor:Number(g("fin_valor").value||0), nf:g("fin_nf").value.trim()
+  };
+  if(!campos.nome){ alert("Informe o nome do aluno."); return; }
+  if(!(campos.valor>0)){ alert("Informe um valor maior que zero."); return; }
+  const comp=finKey(ano,mes0);
+  const ed=finEdicao.entradas;
+  let p;
+  if(ed){
+    const rec=finStore.entradas.find(r=>r.id===ed.id && r.parentKey===ed.parentKey);
+    if(!rec){ alert("Este lançamento não existe mais (pode ter sido removido por outra pessoa)."); finCancelarEdicao("entradas"); return; }
+    p=finGravarEdicao("entradas",rec,campos,comp);
+  } else {
+    const dados=Object.assign({},campos,{competencia:comp, data:new Date().toLocaleString("pt-BR"), ts:firebase.database.ServerValue.TIMESTAMP});
+    p=dbFin.ref("entradas/"+comp).push(dados);
+  }
+  Promise.resolve(p).then(()=>{
+    finToast(ed?"Entrada atualizada.":"Entrada adicionada em "+FIN_MESES[mes0]+"/"+ano+".");
+    finCancelarEdicao("entradas",true);
+    ["fin_nome","fin_gmail","fin_cpf","fin_valor","fin_nf"].forEach(id=>g(id).value="");
+    if(comp!==finKey(finSel.ano,finSel.mes)) finSetCompetencia(ano,mes0);
+  }).catch(err=>alert("Erro ao salvar: "+(err&&err.message)));
+};
+
+/* Grava a edição: no mesmo lugar, ou (se a competência mudou) num único update atômico */
+function finGravarEdicao(tipo, rec, campos, comp){
+  const raiz=dbFin.ref(tipo);
+  if(rec.parentKey===comp || (rec.legacy && rec.comp===comp)){
+    return raiz.child(rec.parentKey+"/"+rec.id).update(Object.assign({},campos,{competencia:comp}));
+  }
+  const up={};
+  up[rec.parentKey+"/"+rec.id]=null;
+  up[comp+"/"+rec.id]=Object.assign({},rec.raw,campos,{competencia:comp});
+  return raiz.update(up);
+}
+
+function finEditar(tipo, parentKey, id){
+  const rec=finStore[tipo].find(r=>r.id===id && r.parentKey===parentKey);
+  if(!rec) return;
+  finEdicao[tipo]={id,parentKey};
+  const e=rec.raw, g=x=>document.getElementById(x);
+  const [a,m]=rec.comp.split("-");
+  if(tipo==="entradas"){
+    finPopularFormularios(false);
+    g("fin_formMes").value=String(+m-1); finPreencherAnos(g("fin_formAno"),+a);
+    g("fin_nome").value=e.nome||""; g("fin_gmail").value=e.gmail||""; g("fin_cpf").value=e.cpf||"";
+    g("fin_atividade").value=e.atividade||"Pilates"; g("fin_pagamento").value=e.pagamento||"Pix";
+    g("fin_valor").value=e.valor!==undefined?e.valor:""; g("fin_nf").value=e.nf||"";
+    g("fin_formTitulo").textContent="✏️ Editando entrada";
+    g("fin_btnSalvar").textContent="Salvar edição"; g("fin_btnCancelar").style.display="inline-block";
+    g("fin_formCard").classList.add("fx-editando");
+    g("fin_formCard").scrollIntoView({behavior:"smooth",block:"center"});
+  } else {
+    finPopularFormularios(false);
+    g("desp_formMes").value=String(+m-1); finPreencherAnos(g("desp_formAno"),+a);
+    g("desp_data").value=rec.dataISO||""; g("desp_nome").value=e.nome||""; g("desp_centro").value=e.centro||"";
+    g("desp_descricao").value=e.descricao||""; g("desp_obs").value=e.obs||""; g("desp_nf").value=e.nf||"";
+    g("desp_valor").value=e.valor!==undefined?e.valor:"";
+    g("desp_formTitulo").textContent="✏️ Editando despesa";
+    g("desp_btnSalvar").textContent="Salvar edição"; g("desp_btnCancelar").style.display="inline-block";
+    g("desp_formCard").classList.add("fx-editando");
+    g("desp_formCard").scrollIntoView({behavior:"smooth",block:"center"});
   }
 }
 
-function setInsight(id,icon,label,html){
+window.finCancelarEdicao=function(tipo,silencioso){
+  finEdicao[tipo]=null;
+  const g=x=>document.getElementById(x);
+  if(tipo==="entradas"){
+    g("fin_formTitulo").textContent="💰 Nova Entrada"; g("fin_btnSalvar").textContent="Adicionar Entrada";
+    g("fin_btnCancelar").style.display="none"; g("fin_formCard").classList.remove("fx-editando");
+    if(!silencioso) ["fin_nome","fin_gmail","fin_cpf","fin_valor","fin_nf"].forEach(id=>g(id).value="");
+  } else {
+    g("desp_formTitulo").textContent="📉 Nova Despesa"; g("desp_btnSalvar").textContent="Adicionar Despesa";
+    g("desp_btnCancelar").style.display="none"; g("desp_formCard").classList.remove("fx-editando");
+    if(!silencioso){ ["desp_nome","desp_descricao","desp_obs","desp_nf","desp_valor"].forEach(id=>g(id).value=""); g("desp_centro").value=""; }
+  }
+  finPopularFormularios(true);
+};
+
+window.finExcluir=function(tipo,parentKey,id){
+  const rec=finStore[tipo].find(r=>r.id===id && r.parentKey===parentKey);
+  const nome=rec?(rec.raw.nome||"sem nome"):"";
+  if(!confirm(rec?`Excluir o lançamento "${nome}" (${fmtBRL(rec.valor)})?\nEsta ação não pode ser desfeita.`:"Excluir este lançamento?")) return;
+  if(finEdicao[tipo] && finEdicao[tipo].id===id) finCancelarEdicao(tipo);
+  dbFin.ref(`${tipo}/${parentKey}/${id}`).remove().catch(err=>alert("Erro ao excluir: "+err.message));
+};
+// Compatibilidade com chamadas antigas
+window.updateNF=(mes,id,v)=>dbFin.ref(`entradas/${mes}/${id}`).update({nf:v});
+window.updateCPF=(mes,id,v)=>dbFin.ref(`entradas/${mes}/${id}`).update({cpf:v});
+window.delEntrada=(mes,id)=>window.finExcluir("entradas",mes,id);
+window.delDespesa=(mes,id)=>window.finExcluir("despesas",mes,id);
+
+/* ══════════════════════════════
+   REGISTROS ANTIGOS SEM ANO (painel "Revisar")
+   Só grava o campo `competencia` no próprio registro — não move nem apaga.
+══════════════════════════════ */
+function finRenderPendentes(tipo, elId){
+  const el=document.getElementById(elId); if(!el) return;
+  const pend=finPendentes(tipo);
+  if(!pend.length){ el.style.display="none"; el.innerHTML=""; return; }
+  const MAX=200, hoje=new Date().getFullYear();
+  const comSug=pend.filter(r=>r.sugestaoAno && r.mesIdxLegado>=0).length;
+  const linhas=pend.slice(0,MAX).map(r=>{
+    const sug=r.sugestaoAno;
+    const anos=sug?[sug-1,sug,sug+1]:[hoje-3,hoje-2,hoje-1,hoje,hoje+1];
+    const optAnos=`<option value="">Ano…</option>`+anos.map(a=>`<option value="${a}"${a===sug?" selected":""}>${a}</option>`).join("");
+    const mesCel=r.mesIdxLegado>=0 ? finEsc(FIN_MESES[r.mesIdxLegado])
+      : `<select class="fx-leg-mes"><option value="">Mês…</option>${FIN_MESES.map((m,i)=>`<option value="${i}">${m}</option>`).join("")}</select> <small>(“${finEsc(r.parentKey)}”)</small>`;
+    return `<tr data-id="${finEsc(r.id)}" data-parent="${finEsc(r.parentKey)}">
+      <td>${finEsc(r.raw.nome||"—")}</td><td>${mesCel}</td><td>${finEsc(r.dataISO?finFmtData(r.dataISO):(r.raw.data||"—"))}</td>
+      <td class="fx-num">${fmtBRL(r.valor)}</td><td><select class="fx-leg-ano">${optAnos}</select></td>
+      <td><button class="btn-editar-sm" data-act="confirmar" type="button">Confirmar</button></td></tr>`;
+  }).join("");
+  el.innerHTML=
+   `<summary>⚠️ ${pend.length} lançamento${pend.length!==1?"s":""} antigo${pend.length!==1?"s":""} sem ano definido (${fmtBRL(finSoma(pend))}) — fora dos totais até a confirmação <b>Revisar</b></summary>
+    <div class="fx-legado-corpo">
+      <p>Estes registros foram criados quando o sistema ainda não guardava o ano, e a data registrada não coincide com o mês em que foram lançados — por isso o ano não pode ser deduzido com segurança. Confirme o ano de cada um: nada é apagado nem movido, apenas a competência (ano/mês) é gravada no próprio registro.</p>
+      <div class="fx-legado-topo"><span style="font-size:.78rem;font-weight:700;color:#78350f">${pend.length>MAX?`Mostrando os ${MAX} primeiros de ${pend.length}`:""}</span>
+        ${comSug?`<button class="btn btn-primary" type="button" data-act="todos" style="padding:7px 14px;font-size:.78rem">Aceitar o ano sugerido em ${comSug} registro${comSug!==1?"s":""}</button>`:""}</div>
+      <div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Nome</th><th>Mês</th><th>Data registrada</th><th>Valor</th><th>Ano</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>
+    </div>`;
+  el.style.display=""; el.open=!!finLegadoAberto[tipo];
+}
+
+function finLigarPendentes(tipo, elId){
+  const el=document.getElementById(elId);
+  if(!el || el.dataset.ligado) return;
+  el.dataset.ligado="1";
+  el.addEventListener("toggle",()=>{ finLegadoAberto[tipo]=el.open; });
+  el.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-act]"); if(!b) return;
+    if(b.dataset.act==="confirmar"){
+      const tr=b.closest("tr");
+      const rec=finStore[tipo].find(r=>r.id===tr.dataset.id && r.parentKey===tr.dataset.parent);
+      if(!rec) return;
+      const ano=+tr.querySelector(".fx-leg-ano").value;
+      let mes0=rec.mesIdxLegado;
+      if(mes0<0){ const sm=tr.querySelector(".fx-leg-mes"); mes0=sm&&sm.value!==""?+sm.value:-1; }
+      if(!ano){ alert("Escolha o ano deste lançamento."); return; }
+      if(mes0<0){ alert("Escolha o mês deste lançamento."); return; }
+      dbFin.ref(`${tipo}/${rec.parentKey}/${rec.id}`).update({competencia:finKey(ano,mes0)}).catch(err=>alert("Erro ao salvar: "+err.message));
+    } else if(b.dataset.act==="todos"){
+      const alvo=finPendentes(tipo).filter(r=>r.sugestaoAno && r.mesIdxLegado>=0);
+      if(!alvo.length) return;
+      if(!confirm(`Atribuir a ${alvo.length} lançamento(s) o ano da data registrada em cada um?\nNenhum registro será apagado ou movido.`)) return;
+      const up={};
+      alvo.forEach(r=>{ up[r.parentKey+"/"+r.id+"/competencia"]=finKey(r.sugestaoAno,r.mesIdxLegado); });
+      dbFin.ref(tipo).update(up).then(()=>finToast("Ano confirmado em "+alvo.length+" lançamento(s).")).catch(err=>alert("Erro ao salvar: "+err.message));
+    }
+  });
+}
+
+/* ══════════════════════════════
+   DESPESAS
+══════════════════════════════ */
+function initDespesas(){
+  _finInit.despesas=true;
+  finMontarBarra("despesas");
+  const di=document.getElementById("desp_data");
+  if(!di.value) di.value=finHojeISO();
+  finPopularFormularios(true);
+  finLigarEventosDespesas();
+  initFinDashListeners();
+  finSincronizarBarras();
+  finRenderDespesas();
+}
+
+function finLigarEventosDespesas(){
+  const tb=document.getElementById("desp_tabela");
+  if(!tb || tb.dataset.ligado) return;
+  tb.dataset.ligado="1";
+  tb.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-act]"); if(!b) return;
+    const tr=b.closest("tr");
+    if(b.dataset.act==="editar") finEditar("despesas",tr.dataset.parent,tr.dataset.id);
+    if(b.dataset.act==="excluir") finExcluir("despesas",tr.dataset.parent,tr.dataset.id);
+  });
+  const ligarFiltro=(id,chave,ev)=>{ const el=document.getElementById(id); if(el) el.addEventListener(ev,()=>{ finFiltros.despesas[chave]=el.value; finRenderDespesas(); }); };
+  ligarFiltro("desp_busca","busca","input"); ligarFiltro("desp_filtroCentro","centro","change"); ligarFiltro("desp_ordem","ordem","change");
+  document.getElementById("desp_limpar").addEventListener("click",()=>{
+    finFiltros.despesas={busca:"",centro:"",ordem:"recentes"};
+    document.getElementById("desp_busca").value=""; document.getElementById("desp_filtroCentro").value=""; document.getElementById("desp_ordem").value="recentes";
+    finRenderDespesas();
+  });
+  const sa=document.getElementById("desp_formAno"), sm=document.getElementById("desp_formMes");
+  const manual=()=>{ sa.dataset.manual="1"; };
+  sa.addEventListener("change",manual); sm.addEventListener("change",manual);
+  // Conveniência: a competência acompanha o mês/ano da data informada
+  document.getElementById("desp_data").addEventListener("change",e=>{
+    const iso=finDataISO(e.target.value);
+    if(iso){ sm.value=String(+iso.slice(5,7)-1); finPreencherAnos(sa,+iso.slice(0,4)); sa.dataset.manual="1"; }
+  });
+  finLigarPendentes("despesas","desp_alertaLegado");
+}
+
+function finRenderDespesas(){
+  const tb=document.getElementById("desp_tabela");
+  if(!tb || !_finInit.despesas) return;
+  const {ano,mes}=finSel, escopo=finEscopo.despesas;
+  const todos=finStore.despesas;
+  const doMes=finDoMes(todos,ano,mes), doAno=finDoAno(todos,ano);
+
+  finSetText("desp_rotuloMes","Despesas em "+FIN_MESES[mes]+"/"+ano);
+  finSetText("desp_rotuloAno","Despesas em "+ano);
+  finSetText("desp_totalMes",fmtBRL(finSoma(doMes)));
+  finSetText("desp_totalAno",fmtBRL(finSoma(doAno)));
+  finSetText("desp_subMes",doMes.length+" lançamento"+(doMes.length!==1?"s":""));
+  finSetText("desp_subAno",doAno.length+" lançamento"+(doAno.length!==1?"s":""));
+  finRenderPendentes("despesas","desp_alertaLegado");
+
+  const tabela=document.getElementById("desp_tabelaEl");
+  tabela.classList.toggle("fx-ano",escopo==="ano");
+  finSetText("desp_tituloLista", escopo==="ano" ? "📋 Despesas de "+ano : "📋 Despesas de "+FIN_MESES[mes]+"/"+ano);
+  const vazioEl=document.getElementById("desp_vazio");
+  if(finMostrarVazio("desp_vazio","desp_tabelaEl","despesas")){ tb.innerHTML=""; finSetText("desp_contagem",""); document.getElementById("desp_rodape").innerHTML=""; return; }
+
+  const f=finFiltros.despesas;
+  const base = escopo==="ano" ? doAno : doMes;
+  let lista=base.filter(r=>finBusca(r,f.busca,["nome","descricao","obs","nf","centro"]) && (!f.centro || r.raw.centro===f.centro));
+  lista=finOrdenar(lista,f.ordem,"nome");
+
+  tb.innerHTML=lista.map(r=>{
+    const e=r.raw;
+    const tag = r.estado==="inferida" ? `<span class="fx-tag" title="Registro antigo: o ano foi deduzido pela data do lançamento">legado</span>` : "";
+    return `<tr data-id="${finEsc(r.id)}" data-parent="${finEsc(r.parentKey)}">
+      <td>${finFmtData(r.dataISO)}</td><td>${finEsc(e.nome)}${tag}</td><td>${finEsc(e.centro)}</td><td>${finEsc(e.descricao)}</td><td>${finEsc(e.obs)}</td><td>${finEsc(e.nf||"—")}</td>
+      <td class="fx-num">${fmtBRL(r.valor)}</td>
+      <td class="fx-col-comp"><span class="fx-tag fx-tag-comp">${finRotuloComp(r.comp)}</span></td>
+      <td class="fx-acoes"><button class="btn-editar-sm" data-act="editar" title="Editar">✏️</button><button class="btn-excluir-sm" data-act="excluir" title="Excluir">🗑</button></td></tr>`;
+  }).join("");
+
+  const temFiltro=!!(f.busca||f.centro);
+  tabela.style.display = lista.length ? "" : "none";
+  vazioEl.style.display = lista.length ? "none" : "";
+  if(!lista.length){
+    vazioEl.innerHTML = temFiltro
+      ? `<span class="fx-vazio-ico">🔎</span>Nenhuma despesa encontrada com os filtros atuais.`
+      : `<span class="fx-vazio-ico">🗂️</span>Nenhuma despesa registrada em ${escopo==="ano"?ano:FIN_MESES[mes]+"/"+ano}.`;
+  }
+  finSetText("desp_contagem", lista.length+(lista.length!==base.length?" de "+base.length:"")+" lançamento"+(base.length!==1?"s":""));
+  document.getElementById("desp_rodape").innerHTML = lista.length ? `<span>Total exibido: <strong>${fmtBRL(finSoma(lista))}</strong></span>` : "";
+}
+
+window.addDespesa=function(){
+  const g=id=>document.getElementById(id);
+  const ano=+g("desp_formAno").value, mes0=+g("desp_formMes").value;
+  if(!(ano>=1900 && ano<=2200)){ alert("Selecione o ano da competência."); return; }
+  const campos={
+    data:g("desp_data").value, nome:g("desp_nome").value.trim(), centro:g("desp_centro").value,
+    descricao:g("desp_descricao").value, obs:g("desp_obs").value, nf:g("desp_nf").value,
+    valor:Number(g("desp_valor").value||0)
+  };
+  if(!campos.nome||!campos.valor){ alert("Preencha nome e valor."); return; }
+  const comp=finKey(ano,mes0);
+  const ed=finEdicao.despesas;
+  let p;
+  if(ed){
+    const rec=finStore.despesas.find(r=>r.id===ed.id && r.parentKey===ed.parentKey);
+    if(!rec){ alert("Esta despesa não existe mais (pode ter sido removida por outra pessoa)."); finCancelarEdicao("despesas"); return; }
+    p=finGravarEdicao("despesas",rec,campos,comp);
+  } else {
+    const dados=Object.assign({},campos,{competencia:comp, criadoEm:new Date().toLocaleString("pt-BR"), ts:firebase.database.ServerValue.TIMESTAMP});
+    p=dbFin.ref("despesas/"+comp).push(dados);
+  }
+  Promise.resolve(p).then(()=>{
+    finToast(ed?"Despesa atualizada.":"Despesa adicionada em "+FIN_MESES[mes0]+"/"+ano+".");
+    finCancelarEdicao("despesas",true);
+    ["desp_nome","desp_descricao","desp_obs","desp_nf","desp_valor"].forEach(id=>g(id).value="");
+    g("desp_centro").value="";
+    if(comp!==finKey(finSel.ano,finSel.mes)) finSetCompetencia(ano,mes0);
+  }).catch(err=>alert("Erro ao salvar: "+(err&&err.message)));
+};
+
+/* ══════════════════════════════
+   DASHBOARD FINANCEIRO (por competência)
+   Todos os números vêm de finStore (Firebase em tempo real).
+   Registros antigos "pendentes" (sem ano confirmado) não entram.
+══════════════════════════════ */
+let finDash = {visao:"mensal", ano:0, mes:0, agrupar:"dia", anoA:0, anoB:0, mA:{ano:0,mes:0}, mB:{ano:0,mes:0}, metrica:"ent", de:"", ate:""};
+let finCharts = {main:null, acum:null};
+
+function initDashboardFin(){
+  _finInit.dashboard=true;
+  const h=new Date(), ant=new Date(h.getFullYear(),h.getMonth()-1,1);
+  finDash.ano=h.getFullYear(); finDash.mes=h.getMonth();
+  finDash.anoA=h.getFullYear()-1; finDash.anoB=h.getFullYear();
+  finDash.mA={ano:ant.getFullYear(),mes:ant.getMonth()}; finDash.mB={ano:h.getFullYear(),mes:h.getMonth()};
+  finDash.de=h.getFullYear()+"-01-01"; finDash.ate=finHojeISO();
+  ["dash_mes","dash_mesA_m","dash_mesB_m"].forEach(id=>finPreencherMeses(document.getElementById(id)));
+  document.getElementById("finCustomDe").value=finDash.de;
+  document.getElementById("finCustomAte").value=finDash.ate;
+
+  const el=id=>document.getElementById(id);
+  el("dash_visoes").addEventListener("click",e=>{ const b=e.target.closest("button[data-visao]"); if(!b) return; finDash.visao=b.dataset.visao; finRenderDashboard(); });
+  el("dash_agrupar").addEventListener("click",e=>{ const b=e.target.closest("button[data-agrupar]"); if(!b) return; finDash.agrupar=b.dataset.agrupar; finRenderDashboard(); });
+  el("dash_mes").addEventListener("change",e=>{ finDash.mes=+e.target.value; finRenderDashboard(); });
+  el("dash_ano").addEventListener("change",e=>{ finDash.ano=+e.target.value; finRenderDashboard(); });
+  el("dash_prev").addEventListener("click",()=>finDashPasso(-1));
+  el("dash_next").addEventListener("click",()=>finDashPasso(1));
+  el("dash_hoje").addEventListener("click",()=>{ const n=new Date(); finDash.ano=n.getFullYear(); finDash.mes=n.getMonth(); finRenderDashboard(); });
+  el("dash_anoA").addEventListener("change",e=>{ finDash.anoA=+e.target.value; finRenderDashboard(); });
+  el("dash_anoB").addEventListener("change",e=>{ finDash.anoB=+e.target.value; finRenderDashboard(); });
+  el("dash_metrica").addEventListener("change",e=>{ finDash.metrica=e.target.value; finRenderDashboard(); });
+  el("dash_mesA_m").addEventListener("change",e=>{ finDash.mA.mes=+e.target.value; finRenderDashboard(); });
+  el("dash_mesA_a").addEventListener("change",e=>{ finDash.mA.ano=+e.target.value; finRenderDashboard(); });
+  el("dash_mesB_m").addEventListener("change",e=>{ finDash.mB.mes=+e.target.value; finRenderDashboard(); });
+  el("dash_mesB_a").addEventListener("change",e=>{ finDash.mB.ano=+e.target.value; finRenderDashboard(); });
+  el("dash_aplicar").addEventListener("click",()=>{ finDash.de=el("finCustomDe").value; finDash.ate=el("finCustomAte").value; finRenderDashboard(); });
+  initFinDashListeners();
+  finRenderDashboard();
+}
+
+function finDashPasso(d){
+  if(finDash.visao==="anual"){ finDash.ano+=d; }
+  else { let m=finDash.mes+d, a=finDash.ano; if(m<0){m=11;a--;} if(m>11){m=0;a++;} finDash.mes=m; finDash.ano=a; }
+  finRenderDashboard();
+}
+
+/* Séries por "balde" (dia, semana, mês...) */
+function finSerie(E, D, baldes, fn){
+  const idx=new Map(baldes.map((b,i)=>[b.key,i]));
+  const ent=baldes.map(()=>0), desp=baldes.map(()=>0), pags=baldes.map(()=>0), nd=baldes.map(()=>0);
+  E.forEach(r=>{ const k=fn(r); const i=k==null?undefined:idx.get(k); if(i===undefined) return; ent[i]+=r.valor; pags[i]++; });
+  D.forEach(r=>{ const k=fn(r); const i=k==null?undefined:idx.get(k); if(i===undefined) return; desp[i]+=r.valor; nd[i]++; });
+  return {labels:baldes.map(b=>b.label), ent, desp, pags, nd, lucro:ent.map((v,i)=>v-desp[i])};
+}
+const finSomaArr = a => a.reduce((s,v)=>s+v,0);
+function finAcumular(a){ let t=0; return a.map(v=>(t+=v)); }
+function finSerieMeses(E,D,ano){
+  const baldes=FIN_MESES_ABREV.map((l,i)=>({key:i,label:l}));
+  return finSerie(E,D,baldes,r=>(r.comp.indexOf(ano+"-")===0 ? +r.comp.slice(5)-1 : null));
+}
+function finDiasEntre(de,ate){ const a=new Date(de+"T00:00:00"), b=new Date(ate+"T00:00:00"); return Math.round((b-a)/86400000)+1; }
+function finAddDias(iso,n){ const d=new Date(iso+"T00:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+finPad(d.getMonth()+1)+"-"+finPad(d.getDate()); }
+function finDataReal(r){ return r.dataISO || (r.comp+"-01"); }
+
+function finAbreviar(v){ const s=v<0?"-":""; v=Math.abs(v); return s+"R$"+(v>=1000?(Math.round(v/100)/10).toString().replace(".",",")+"k":Math.round(v)); }
+
+function finRenderDashboard(){
+  if(!_finInit.dashboard) return;
+  const v=finDash.visao, el=id=>document.getElementById(id);
+  if(!el("fin-dashboard")) return;
+
+  // Controles
+  el("dash_visoes").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.visao===v));
+  el("dash_agrupar").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.agrupar===finDash.agrupar));
+  el("dash_filtros").querySelectorAll("[data-for]").forEach(g=>{ g.style.display=g.dataset.for.split(" ").indexOf(v)>=0?(g.classList.contains("fx-seg")?"inline-flex":"flex"):"none"; });
+  el("dash_mes").style.display = v==="anual" ? "none" : "";
+  el("dash_mes").value=String(finDash.mes); finPreencherAnos(el("dash_ano"),finDash.ano);
+  finPreencherAnos(el("dash_anoA"),finDash.anoA); finPreencherAnos(el("dash_anoB"),finDash.anoB);
+  finPreencherAnos(el("dash_mesA_a"),finDash.mA.ano); finPreencherAnos(el("dash_mesB_a"),finDash.mB.ano);
+  el("dash_mesA_m").value=String(finDash.mA.mes); el("dash_mesB_m").value=String(finDash.mB.mes);
+  el("dash_metrica").value=finDash.metrica;
+  el("dash_hoje").textContent = v==="anual" ? "Ano atual" : "Mês atual";
+
+  const E=finStore.entradas.filter(r=>r.comp && r.valor>0), D=finStore.despesas.filter(r=>r.comp && r.valor>0);
+  const nPend=finPendentes("entradas").length+finPendentes("despesas").length;
+  const av=el("dash_aviso");
+  av.style.display=nPend?"flex":"none";
+  if(nPend) av.textContent=`⚠️ ${nPend} lançamento(s) antigo(s) sem ano definido não estão incluídos nestes números. Revise-os nas abas Entradas e Despesas.`;
+
+  const comparar = v==="anos"||v==="meses";
+  el("finKpiGrid").style.display = comparar ? "none" : "";
+  el("dash_comparativo").style.display = comparar ? "" : "none";
+  el("finAcumCard").style.display = v==="meses" ? "none" : "";
+
+  if(!finStore.pronto.entradas || !finStore.pronto.despesas){ finDashVazio("Carregando dados..."); return; }
+  if(v==="anos") finDashAnos(E,D); else if(v==="meses") finDashMeses(E,D); else finDashSimples(E,D);
+}
+
+function finDashVazio(msg){
+  ["finChart","finAcum"].forEach(p=>{
+    document.getElementById(p+"Area").style.display="none";
+    const v=document.getElementById(p+"Vazio"); v.style.display=""; v.innerHTML=`<span class="fx-vazio-ico" style="display:block;font-size:2rem">📭</span>${finEsc(msg)}`;
+  });
+  ["main","acum"].forEach(k=>{ if(finCharts[k]){ finCharts[k].destroy(); finCharts[k]=null; } });
+  document.getElementById("finInsights").style.display="none";
+}
+function finDashMostrar(){ ["finChart","finAcum"].forEach(p=>{ document.getElementById(p+"Area").style.display=""; document.getElementById(p+"Vazio").style.display="none"; }); }
+
+/* Visões mensal / anual / período */
+function finDashSimples(E,D){
+  const v=finDash.visao; let baldes, fn, S, rotulo, rotAnt, entAnt, tipoBalde, sub;
+  if(v==="mensal"){
+    const {ano,mes}=finDash, k=finKey(ano,mes), n=new Date(ano,mes+1,0).getDate();
+    if(finDash.agrupar==="semana"){
+      const map={}; baldes=[];
+      for(let d=1; d<=n; d++){ const ini=Math.max(1,d-new Date(ano,mes,d).getDay()); if(!map[ini]){ map[ini]=1; baldes.push({key:ini,label:finPad(ini)+"/"+finPad(mes+1)}); } }
+      fn=r=>r.comp===k ? Math.max(1,+r.dia.slice(8)-new Date(ano,mes,+r.dia.slice(8)).getDay()) : null;
+      tipoBalde="semana";
+    } else {
+      baldes=Array.from({length:n},(_,i)=>({key:i+1,label:String(i+1)}));
+      fn=r=>r.comp===k ? +r.dia.slice(8) : null; tipoBalde="dia";
+    }
+    S=finSerie(E,D,baldes,fn);
+    rotulo=FIN_MESES[mes]+"/"+ano;
+    const p=new Date(ano,mes-1,1), kp=finKey(p.getFullYear(),p.getMonth());
+    entAnt=finSoma(E.filter(r=>r.comp===kp)); rotAnt=FIN_MESES[p.getMonth()]+"/"+p.getFullYear();
+    sub=`Visão mensal — ${rotulo}`;
+  } else if(v==="anual"){
+    const ano=finDash.ano; S=finSerieMeses(E,D,ano); tipoBalde="mês";
+    rotulo=String(ano); entAnt=finSoma(finDoAno(E,ano-1)); rotAnt=String(ano-1);
+    sub=`Visão anual — ${ano}`;
+  } else {
+    const {de,ate}=finDash;
+    if(!de||!ate||de>ate){ finDashVazio("Informe um período válido (data inicial menor ou igual à final)."); return; }
+    const dias=finDiasEntre(de,ate);
+    if(dias>62){
+      baldes=[]; let a=+de.slice(0,4), m=+de.slice(5,7), guard=0;
+      while((a+"-"+finPad(m))<=ate.slice(0,7) && guard++<240){ baldes.push({key:a+"-"+finPad(m),label:FIN_MESES_ABREV[m-1]+"/"+String(a).slice(2)}); m++; if(m>12){m=1;a++;} }
+      fn=r=>{ const d=finDataReal(r); return (d>=de&&d<=ate)?d.slice(0,7):null; }; tipoBalde="mês";
+    } else {
+      baldes=Array.from({length:dias},(_,i)=>{ const d=finAddDias(de,i); return {key:d,label:d.slice(8)+"/"+d.slice(5,7)}; });
+      fn=r=>{ const d=finDataReal(r); return (d>=de&&d<=ate)?d:null; }; tipoBalde="dia";
+    }
+    S=finSerie(E,D,baldes,fn);
+    rotulo=finFmtData(de)+" a "+finFmtData(ate);
+    const deAnt=finAddDias(de,-dias), ateAnt=finAddDias(de,-1);
+    entAnt=finSoma(E.filter(r=>{ const d=finDataReal(r); return d>=deAnt&&d<=ateAnt; })); rotAnt=finFmtData(deAnt)+" a "+finFmtData(ateAnt);
+    sub="Período personalizado (usa a data de cada lançamento)";
+  }
+
+  const ent=finSomaArr(S.ent), desp=finSomaArr(S.desp), lucro=ent-desp, pags=finSomaArr(S.pags), nd=finSomaArr(S.nd);
+  finSetText("kpi_entradas",fmtBRL(ent)); finSetText("kpi_despesas",fmtBRL(desp)); finSetText("kpi_lucro",fmtBRL(lucro));
+  finSetText("kpi_ticket",fmtBRL(pags?ent/pags:0)); finSetText("kpi_pagamentos",String(pags));
+  finSetText("kpi_entradas_sub",pags+" pagamento"+(pags!==1?"s":"")); finSetText("kpi_despesas_sub",nd+" lançamento"+(nd!==1?"s":""));
+  finSetText("kpi_lucro_sub",lucro>=0?"▲ Resultado positivo":"▼ Resultado negativo");
+  finSetText("kpi_ticket_sub",pags?`Média de ${pags} pag.`:"Nenhum pagamento"); finSetText("kpi_pagamentos_sub",rotulo);
+  const lc=document.getElementById("finKpiLucroCard"); lc.classList.remove("positivo","negativo"); lc.classList.add(lucro>=0?"positivo":"negativo");
+  const kc=document.getElementById("kpi_crescimento");
+  if(entAnt>0){ const c=(ent-entAnt)/entAnt*100; kc.innerHTML=`<span style="color:${c>=0?"#16a34a":"#ef4444"}">${c>=0?"⬆":"⬇"} ${Math.abs(c).toFixed(1).replace(".",",")}%</span>`; finSetText("kpi_crescimento_sub","vs "+rotAnt); }
+  else { kc.textContent="—"; finSetText("kpi_crescimento_sub","sem entradas em "+rotAnt); }
+
+  finRenderInsights(S,tipoBalde);
+  finDashGraficos(S,sub,rotulo);
+}
+
+function finRenderInsights(S,tipo){
+  const box=document.getElementById("finInsights");
+  const com=S.labels.map((l,i)=>({l,e:S.ent[i],d:S.desp[i]})).filter(x=>x.e>0);
+  if(!com.length){ box.style.display="none"; return; }
+  const ord=com.slice().sort((a,b)=>b.e-a.e), maior=ord[0], menor=ord[ord.length-1];
+  const maxD=S.labels.map((l,i)=>({l,d:S.desp[i]})).sort((a,b)=>b.d-a.d)[0];
+  const nome=tipo==="mês"?"mês":tipo;
+  box.style.display="grid";
+  finInsight("insight_melhor","🏆","Maior faturamento",`${nome} ${finEsc(maior.l)}: <strong>${fmtBRL(maior.e)}</strong>`);
+  finInsight("insight_pior","⚠️","Menor faturamento",com.length>1?`${nome} ${finEsc(menor.l)}: <strong>${fmtBRL(menor.e)}</strong>`:"Há apenas um período com entradas");
+  finInsight("insight_maior","📉","Maior despesa",maxD&&maxD.d>0?`${nome} ${finEsc(maxD.l)}: <strong>${fmtBRL(maxD.d)}</strong>`:"Sem despesas no período");
+  finInsight("insight_menor","📊","Média por "+nome+" com entradas",`<strong>${fmtBRL(finSomaArr(com.map(x=>x.e))/com.length)}</strong>`);
+}
+function finInsight(id,icon,label,html){
   const el=document.getElementById(id);
   if(el) el.innerHTML=`<span style="font-size:1.1rem">${icon}</span><span><span style="font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">${label}</span><br>${html}</span>`;
 }
 
-window.finChartPeriodo = function(periodo){
-  finChartPeriodoAtual = periodo;
-  document.querySelectorAll(".btn-chart-period").forEach(b=>b.classList.remove("active-period"));
-  const map = {dia:"finChartBtnDia",semana:"finChartBtnSem",mes:"finChartBtnMes",ano:"finChartBtnAno",custom:"finChartBtnCustom"};
-  const el = document.getElementById(map[periodo]);
-  if(el) el.classList.add("active-period");
+/* Comparar anos */
+function finDashAnos(E,D){
+  const A=finSerieMeses(E,D,finDash.anoA), B=finSerieMeses(E,D,finDash.anoB), m=finDash.metrica;
+  finTabelaComparativa(`Comparativo ${finDash.anoA} × ${finDash.anoB}`,String(finDash.anoA),String(finDash.anoB),finTotais(A),finTotais(B));
+  document.getElementById("finInsights").style.display="none";
+  const nome={ent:"Entradas",desp:"Despesas",lucro:"Lucro líquido"}[m];
+  const vazio=!E.concat(D).some(r=>r.comp.indexOf(finDash.anoA+"-")===0||r.comp.indexOf(finDash.anoB+"-")===0);
+  if(vazio){ finDashVazio(`Não há lançamentos em ${finDash.anoA} nem em ${finDash.anoB}.`); return; }
+  finDashMostrar();
+  finCriarChart("main","finDesempenhoChart",{type:"bar",data:{labels:FIN_MESES_ABREV,datasets:[
+    {label:String(finDash.anoA),data:A[m],backgroundColor:"rgba(196,181,253,.85)",borderColor:"rgba(123,92,255,.9)",borderWidth:2,borderRadius:8,borderSkipped:false},
+    {label:String(finDash.anoB),data:B[m],backgroundColor:"rgba(62,198,193,.8)",borderColor:"rgba(62,198,193,1)",borderWidth:2,borderRadius:8,borderSkipped:false}]},
+    options:finOpcoes()});
+  finSetText("finChartSubtitle",`${nome} por mês — ${finDash.anoA} × ${finDash.anoB}`);
+  finCriarChart("acum","finAcumChart",{type:"line",data:{labels:FIN_MESES_ABREV,datasets:[
+    {label:"Acumulado "+finDash.anoA,data:finAcumular(A.lucro),borderColor:"rgba(123,92,255,1)",backgroundColor:"rgba(123,92,255,.1)",tension:.35,fill:false,borderWidth:3,pointRadius:4},
+    {label:"Acumulado "+finDash.anoB,data:finAcumular(B.lucro),borderColor:"rgba(62,198,193,1)",backgroundColor:"rgba(62,198,193,.1)",tension:.35,fill:false,borderWidth:3,pointRadius:4}]},
+    options:finOpcoes()});
+  finSetText("finAcumSubtitle","Lucro acumulado mês a mês (entradas − despesas)");
+}
 
-  // Mostra/oculta filtro custom
-  const cp = document.getElementById("finCustomPeriod");
-  if(cp) cp.style.display = periodo==="custom"?"flex":"none";
+/* Comparar meses */
+function finDashMeses(E,D){
+  const tot=(ano,mes)=>{ const k=finKey(ano,mes); const e=E.filter(r=>r.comp===k), d=D.filter(r=>r.comp===k); const en=finSoma(e), de=finSoma(d); return {ent:en,desp:de,lucro:en-de,pags:e.length}; };
+  const a=finDash.mA, b=finDash.mB, TA=tot(a.ano,a.mes), TB=tot(b.ano,b.mes);
+  const rA=FIN_MESES[a.mes]+"/"+a.ano, rB=FIN_MESES[b.mes]+"/"+b.ano;
+  finTabelaComparativa(`Comparativo ${rA} × ${rB}`,rA,rB,TA,TB);
+  document.getElementById("finInsights").style.display="none";
+  if(!TA.pags && !TB.pags && !TA.desp && !TB.desp){ finDashVazio("Não há lançamentos nos dois meses escolhidos."); return; }
+  finDashMostrar();
+  finCriarChart("main","finDesempenhoChart",{type:"bar",data:{labels:["Entradas","Despesas","Lucro líquido"],datasets:[
+    {label:rA,data:[TA.ent,TA.desp,TA.lucro],backgroundColor:"rgba(196,181,253,.85)",borderColor:"rgba(123,92,255,.9)",borderWidth:2,borderRadius:8,borderSkipped:false},
+    {label:rB,data:[TB.ent,TB.desp,TB.lucro],backgroundColor:"rgba(62,198,193,.8)",borderColor:"rgba(62,198,193,1)",borderWidth:2,borderRadius:8,borderSkipped:false}]},
+    options:finOpcoes()});
+  finSetText("finChartSubtitle",`${rA} × ${rB}`);
+}
+function finTotais(S){ const ent=finSomaArr(S.ent), desp=finSomaArr(S.desp); return {ent,desp,lucro:ent-desp,pags:finSomaArr(S.pags),ent_:S.ent,desp_:S.desp}; }
 
-  atualizarDashboard();
-  renderFinChart();
-};
-
-/* Agrupa entradas e despesas para o gráfico conforme período */
-function agruparParaGrafico(){
-  const {de,ate} = calcularPeriodos();
-  const p = finChartPeriodoAtual;
-  const NOME_MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-
-  const entPorData  = agruparPorData('entradas');
-  const despPorData = agruparPorData('despesas');
-
-  // Filtra dentro do intervalo
-  const entr = Object.entries(entPorData).filter(([d])=>d>=de&&d<=ate);
-  const desp = Object.entries(despPorData).filter(([d])=>d>=de&&d<=ate);
-
-  // Combina todas as datas relevantes
-  const todasDatas = [...new Set([...entr.map(([d])=>d),...desp.map(([d])=>d)])].sort();
-
-  if(!todasDatas.length) return {labels:[], entradas:[], despesas:[], lucros:[]};
-
-  let grupos = {};
-
-  const getGrupo = d=>{
-    if(p==='dia') return d;
-    if(p==='semana'){
-      const dt=new Date(d); const dow=dt.getDay();
-      const ini=new Date(dt); ini.setDate(dt.getDate()-dow);
-      return ini.toISOString().slice(0,10);
-    }
-    if(p==='mes'||p==='custom') return d.slice(0,7);
-    if(p==='ano') return d.slice(0,4);
-    return d.slice(0,7);
+function finTabelaComparativa(titulo,rA,rB,A,B){
+  finSetText("dash_cmpTitulo","📊 "+titulo);
+  const linhas=[["Entradas","ent",true,true],["Despesas","desp",false,true],["Lucro líquido","lucro",true,true],["Pagamentos","pags",true,false]];
+  const tkA=A.pags?A.ent/A.pags:0, tkB=B.pags?B.ent/B.pags:0;
+  const lin=(nome,a,b,bomSobe,moeda)=>{
+    const d=b-a, pct=a!==0?d/Math.abs(a)*100:null;
+    const cls=d===0?"fx-neutro":((d>0)===bomSobe?"fx-bom":"fx-ruim");
+    const f=x=>moeda?fmtBRL(x):String(x);
+    return `<tr><td><strong>${nome}</strong></td><td>${f(a)}</td><td>${f(b)}</td><td class="${cls}">${d>0?"+":""}${moeda?fmtBRL(d):d}</td><td class="${cls}">${pct===null?"—":(d>0?"+":"")+pct.toFixed(1).replace(".",",")+"%"}</td></tr>`;
   };
-
-  todasDatas.forEach(d=>{
-    const g = getGrupo(d);
-    if(!grupos[g]) grupos[g]={entradas:0,despesas:0};
-    grupos[g].entradas  += entPorData[d]||0;
-    grupos[g].despesas  += despPorData[d]||0;
-  });
-
-  const sortedGrupos = Object.entries(grupos).sort((a,b)=>a[0].localeCompare(b[0]));
-
-  const fmtLabel = k=>{
-    if(p==='dia'){ const p2=k.split("-"); return p2[2]+"/"+p2[1]; }
-    if(p==='semana'){ const p2=k.split("-"); return p2[2]+"/"+p2[1]; }
-    if(p==='mes'||p==='custom'){ const p2=k.split("-"); return NOME_MES[parseInt(p2[1])-1]+"/"+p2[0].slice(2); }
-    if(p==='ano') return k;
-    return k;
-  };
-
-  const labels=[], entradas=[], despesas=[], lucros=[];
-  sortedGrupos.forEach(([k,v])=>{
-    if(v.entradas===0&&v.despesas===0) return; // ignora vazios
-    labels.push(fmtLabel(k));
-    entradas.push(v.entradas);
-    despesas.push(v.despesas);
-    lucros.push(v.entradas-v.despesas);
-  });
-
-  return {labels,entradas,despesas,lucros};
+  document.getElementById("dash_cmpTabela").innerHTML=
+    `<thead><tr><th>Indicador</th><th>${finEsc(rA)}</th><th>${finEsc(rB)}</th><th>Diferença</th><th>Variação</th></tr></thead><tbody>`+
+    linhas.map(l=>lin(l[0],A[l[1]],B[l[1]],l[2],l[3])).join("")+lin("Ticket médio",tkA,tkB,true,true)+`</tbody>`;
 }
 
-/* Renderiza o gráfico misto (bar+line) */
-function renderFinChart(){
-  const ctx = document.getElementById("finDesempenhoChart");
-  if(!ctx) return;
-
-  const {labels,entradas,despesas,lucros} = agruparParaGrafico();
-
-  if(finChartInstance){ finChartInstance.destroy(); finChartInstance=null; }
-
-  if(!labels.length){
-    // Sem dados – mostra mensagem no canvas
-    const c2 = ctx.getContext("2d");
-    c2.clearRect(0,0,ctx.width,ctx.height);
-    c2.fillStyle="#9ca3af";c2.font="14px Poppins,sans-serif";c2.textAlign="center";
-    c2.fillText("Nenhum dado disponível para o período selecionado.", ctx.width/2, 60);
-    return;
-  }
-
-  // Gradientes
-  const c2 = ctx.getContext("2d");
-  const gEnt = c2.createLinearGradient(0,0,0,280);
-  gEnt.addColorStop(0,"rgba(123,92,255,0.7)");
-  gEnt.addColorStop(1,"rgba(123,92,255,0.08)");
-  const gDesp = c2.createLinearGradient(0,0,0,280);
-  gDesp.addColorStop(0,"rgba(239,68,68,0.65)");
-  gDesp.addColorStop(1,"rgba(239,68,68,0.05)");
-
-  finChartInstance = new Chart(ctx, {
-    type: "bar",
-    data:{
-      labels,
-      datasets:[
-        {
-          label:"Entradas",
-          data: entradas,
-          backgroundColor: gEnt,
-          borderColor:"rgba(123,92,255,0.9)",
-          borderWidth:2,
-          borderRadius:8,
-          borderSkipped:false,
-          order:2
-        },
-        {
-          label:"Despesas",
-          data: despesas,
-          backgroundColor: gDesp,
-          borderColor:"rgba(239,68,68,0.9)",
-          borderWidth:2,
-          borderRadius:8,
-          borderSkipped:false,
-          order:3
-        },
-        {
-          label:"Lucro Líquido",
-          data: lucros,
-          type:"line",
-          borderColor:"rgba(62,198,193,1)",
-          backgroundColor:"rgba(62,198,193,0.15)",
-          borderWidth:3,
-          pointBackgroundColor:"rgba(62,198,193,1)",
-          pointBorderColor:"#fff",
-          pointBorderWidth:2,
-          pointRadius:5,
-          pointHoverRadius:7,
-          tension:0.45,
-          fill:false,
-          order:1
-        }
-      ]
-    },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      interaction:{mode:"index",intersect:false},
-      plugins:{
-        legend:{
-          display:true,
-          position:"bottom",
-          labels:{
-            usePointStyle:true,
-            font:{family:"'Poppins',sans-serif",size:11},
-            color:"#6b7280",
-            padding:16
-          }
-        },
-        tooltip:{
-          backgroundColor:"rgba(30,27,75,0.92)",
-          titleColor:"#fff",
-          bodyColor:"#d1d5db",
-          borderColor:"rgba(123,92,255,0.3)",
-          borderWidth:1,
-          padding:12,
-          cornerRadius:10,
-          callbacks:{
-            label: ctx=>{
-              const v=Number(ctx.parsed.y||0);
-              const label=ctx.dataset.label||"";
-              return ` ${label}: ${fmtBRL(v)}`;
-            }
-          }
-        }
-      },
-      scales:{
-        y:{
-          beginAtZero:true,
-          grid:{color:"rgba(0,0,0,0.05)",drawBorder:false},
-          border:{display:false},
-          ticks:{
-            callback:v=>{
-              if(v>=1000) return "R$"+Math.round(v/1000)+"k";
-              return "R$"+v;
-            },
-            color:"#9ca3af",
-            font:{family:"'Poppins',sans-serif",size:10}
-          }
-        },
-        x:{
-          grid:{display:false},
-          border:{display:false},
-          ticks:{color:"#9ca3af",font:{family:"'Poppins',sans-serif",size:10}}
-        }
-      }
-    }
-  });
-
-  // Atualiza subtítulo
-  const periodos={dia:"Visualização diária",semana:"Visualização semanal",mes:"Visualização mensal",ano:"Visualização anual",custom:"Período personalizado"};
-  const sub = document.getElementById("finChartSubtitle");
-  if(sub) sub.textContent=`Entradas · Despesas · Lucro — ${periodos[finChartPeriodoAtual]||""}`;
+/* Gráficos */
+function finOpcoes(){
+  return {responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+    plugins:{legend:{display:true,position:"bottom",labels:{usePointStyle:true,font:{family:"'Poppins',sans-serif",size:11},color:"#6b7280",padding:16}},
+      tooltip:{backgroundColor:"rgba(30,27,75,0.92)",titleColor:"#fff",bodyColor:"#d1d5db",borderColor:"rgba(123,92,255,0.3)",borderWidth:1,padding:12,cornerRadius:10,
+        callbacks:{label:c=>` ${c.dataset.label||""}: ${fmtBRL(c.parsed.y)}`}}},
+    scales:{y:{beginAtZero:true,grid:{color:"rgba(0,0,0,0.05)"},border:{display:false},ticks:{callback:finAbreviar,color:"#9ca3af",font:{family:"'Poppins',sans-serif",size:10}}},
+            x:{grid:{display:false},border:{display:false},ticks:{color:"#9ca3af",font:{family:"'Poppins',sans-serif",size:10},maxRotation:0,autoSkip:true}}}};
 }
-
-/* Alias para retrocompatibilidade – chamado por carregarFinanceiro */
-async function carregarDadosParaGrafico(){
-  // Dados já chegam via listeners em tempo real; apenas força re-render
-  renderFinChart();
+function finCriarChart(chave, canvasId, cfg){
+  if(finCharts[chave]){ finCharts[chave].destroy(); finCharts[chave]=null; }
+  const cv=document.getElementById(canvasId);
+  if(!cv) return;
+  if(typeof Chart==="undefined"){ finDashVazio("A biblioteca de gráficos não foi carregada. Verifique a conexão e recarregue a página."); return; }
+  finCharts[chave]=new Chart(cv,cfg);
 }
-
-/* ══════════════════════
-   DESPESAS TOTAIS
-══════════════════════ */
-let despCurrentRef=null, _despMeses=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-
-function initDespesas(){
-  const sel=document.getElementById("desp_mes");
-  if(!sel.options.length){
-    _despMeses.forEach(m=>{const o=document.createElement("option");o.value=o.textContent=m;sel.appendChild(o);});
-    sel.value=_despMeses[new Date().getMonth()];
-    sel.addEventListener("change",carregarDespesas);
-  }
-  // Data padrão = hoje
-  const di=document.getElementById("desp_data");
-  if(!di.value) di.value=new Date().toISOString().split("T")[0];
-  carregarDespesas();
+function finDashGraficos(S,sub,rotulo){
+  if(!S.labels.length || (!finSomaArr(S.ent) && !finSomaArr(S.desp))){ finDashVazio("Nenhum lançamento em "+rotulo+"."); return; }
+  finDashMostrar();
+  const cv=document.getElementById("finDesempenhoChart"), c2=cv.getContext("2d");
+  const gE=c2.createLinearGradient(0,0,0,280); gE.addColorStop(0,"rgba(123,92,255,0.7)"); gE.addColorStop(1,"rgba(123,92,255,0.08)");
+  const gD=c2.createLinearGradient(0,0,0,280); gD.addColorStop(0,"rgba(239,68,68,0.65)"); gD.addColorStop(1,"rgba(239,68,68,0.05)");
+  finCriarChart("main","finDesempenhoChart",{type:"bar",data:{labels:S.labels,datasets:[
+    {label:"Entradas",data:S.ent,backgroundColor:gE,borderColor:"rgba(123,92,255,0.9)",borderWidth:2,borderRadius:8,borderSkipped:false,order:2},
+    {label:"Despesas",data:S.desp,backgroundColor:gD,borderColor:"rgba(239,68,68,0.9)",borderWidth:2,borderRadius:8,borderSkipped:false,order:3},
+    {label:"Lucro Líquido",data:S.lucro,type:"line",borderColor:"rgba(62,198,193,1)",backgroundColor:"rgba(62,198,193,0.15)",borderWidth:3,pointBackgroundColor:"rgba(62,198,193,1)",pointBorderColor:"#fff",pointBorderWidth:2,pointRadius:4,pointHoverRadius:6,tension:0.4,fill:false,order:1}]},
+    options:finOpcoes()});
+  finSetText("finChartSubtitle","Entradas · Despesas · Lucro — "+sub);
+  finCriarChart("acum","finAcumChart",{type:"line",data:{labels:S.labels,datasets:[
+    {label:"Resultado acumulado",data:finAcumular(S.lucro),borderColor:"rgba(123,92,255,1)",backgroundColor:"rgba(123,92,255,0.12)",fill:true,tension:.35,borderWidth:3,pointRadius:3,pointBackgroundColor:"rgba(123,92,255,1)"}]},
+    options:finOpcoes()});
+  finSetText("finAcumSubtitle","Soma progressiva do lucro (entradas − despesas) — "+rotulo);
 }
-
-window.addDespesa=function(){
-  const mes=document.getElementById("desp_mes").value;
-  const dados={
-    data:document.getElementById("desp_data").value,
-    nome:document.getElementById("desp_nome").value,
-    centro:document.getElementById("desp_centro").value,
-    descricao:document.getElementById("desp_descricao").value,
-    obs:document.getElementById("desp_obs").value,
-    nf:document.getElementById("desp_nf").value,
-    valor:Number(document.getElementById("desp_valor").value||0),
-    criadoEm:new Date().toLocaleString("pt-BR")
-  };
-  if(!dados.nome||!dados.valor){alert("Preencha nome e valor.");return;}
-  dbFin.ref("despesas/"+mes).push(dados);
-  ["desp_nome","desp_descricao","desp_obs","desp_nf","desp_valor"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("desp_centro").value="";
-};
-
-function carregarDespesas(){
-  const mes=document.getElementById("desp_mes").value;
-  const tabela=document.getElementById("desp_tabela");
-  const totalEl=document.getElementById("desp_totalMes");
-  tabela.innerHTML=""; totalEl.innerText="Total de Despesas do mês: R$ 0,00";
-  if(despCurrentRef) despCurrentRef.off();
-  despCurrentRef=dbFin.ref("despesas/"+mes);
-  despCurrentRef.on("value",snap=>{
-    tabela.innerHTML=""; let tot=0;
-    const itens=[];
-    snap.forEach(item=>{ const e=item.val(); itens.push({key:item.key,...e}); tot+=Number(e.valor||0); });
-    // Ordenar por data
-    itens.sort((a,b)=>{
-      const da=a.data?new Date(a.data):new Date(0);
-      const db=b.data?new Date(b.data):new Date(0);
-      return db-da;
-    });
-    itens.forEach(e=>{
-      const dataFmt=e.data?e.data.split('-').reverse().join('/'):"—";
-      const tr=document.createElement("tr");
-      tr.innerHTML=`<td>${dataFmt}</td><td>${e.nome||""}</td><td>${e.centro||""}</td><td>${e.descricao||""}</td><td>${e.obs||""}</td><td>${e.nf||"—"}</td>
-        <td>R$ ${Number(e.valor||0).toFixed(2)}</td>
-        <td><button class="btn-excluir-sm" onclick="delDespesa('${mes}','${e.key}')">🗑</button></td>`;
-      tabela.appendChild(tr);
-    });
-    totalEl.innerText=`Total de Despesas do mês: R$ ${tot.toFixed(2)}`;
-    recalcularLucro();
-  });
-}
-
-window.delDespesa=(mes,id)=>dbFin.ref(`despesas/${mes}/${id}`).remove();
 
 /* ══════════════════════
    OFICINAS DE CROCHÊ
@@ -4679,47 +5392,47 @@ window.croExcluir=function(mes,key){
 
 /* ══════════════════════
    LUCRO = ENTRADAS - (DESPESAS + YOGA_SAÍDAS + INSUMOS)
+   Calculado para a competência (mês/ano) selecionada na aba Despesas/Entradas.
 ══════════════════════ */
+let _finLucroTimer=null, _finLucroTok=0;
+function finAgendarLucro(){
+  clearTimeout(_finLucroTimer);
+  _finLucroTimer=setTimeout(recalcularLucro,250);
+}
 function recalcularLucro(){
-  const mes = (document.getElementById("desp_mes")||{}).value || _despMeses[new Date().getMonth()];
-  const finMes = (document.getElementById("fin_mesSelect")||{}).value || mes;
+  if(!document.getElementById("lucro_valor")) return;
+  const tok=++_finLucroTok;
+  const ano=finSel.ano, mes0=finSel.mes, mes=FIN_MESES[mes0];
+  finSetText("lucro_rotulo","— "+mes+"/"+ano);
 
-  // Entradas
-  const pEntradas = dbFin.ref("entradas/"+finMes).once("value").then(snap=>{
-    let t=0; snap.forEach(i=>t+=Number(i.val().valor||0)); return t;
-  });
+  const ent=finSoma(finDoMes(finStore.entradas,ano,mes0));
+  const desp=finSoma(finDoMes(finStore.despesas,ano,mes0));
 
-  // Despesas
-  const pDesp = dbFin.ref("despesas/"+mes).once("value").then(snap=>{
-    let t=0; snap.forEach(i=>t+=Number(i.val().valor||0)); return t;
-  });
-
-  // Yoga saídas (Firestore)
+  // Yoga saídas (Firestore, guardado só por nome do mês): considera apenas itens
+  // cujo ano registrado coincide com o ano selecionado (itens sem data legível entram).
   const pYoga = fsYoga.collection("movimentacoes").doc(mes).collection("itens").get().then(snap=>{
-    let t=0; snap.forEach(d=>{ if(d.data().movimento==="saida") t+=Number(d.data().valor||0); }); return t;
+    let t=0;
+    snap.forEach(d=>{
+      const x=d.data(); if(x.movimento!=="saida") return;
+      const iso=finDataISO(x.data);
+      if(iso && +iso.slice(0,4)!==ano) return;
+      t+=Number(x.valor||0);
+    });
+    return t;
   }).catch(()=>0);
 
-  // Insumos
-  const mIdx = _despMeses.indexOf(mes);
-  const ano = (document.getElementById("ins_ano")||{}).value || new Date().getFullYear();
-  const pIns = dbIns.ref(`insumos/${ano}/${mIdx}`).once("value").then(snap=>{
+  // Insumos (RTDB insumos/<ano>/<índice do mês>)
+  const pIns = dbIns.ref(`insumos/${ano}/${mes0}`).once("value").then(snap=>{
     let t=0; if(snap.exists()) snap.val().forEach(i=>t+=(Number(i.custo||0)*Number(i.quantidade||0))); return t;
   }).catch(()=>0);
 
-  Promise.all([pEntradas, pDesp, pYoga, pIns]).then(([ent,desp,yoga,ins])=>{
+  Promise.all([pYoga, pIns]).then(([yoga,ins])=>{
+    if(tok!==_finLucroTok) return;                 // resposta de uma seleção antiga
     const lucro = ent - desp - yoga - ins;
-    const el_ent = document.getElementById("lucro_entradas");
-    const el_desp = document.getElementById("lucro_despesas");
-    const el_yoga = document.getElementById("lucro_yoga");
-    const el_ins = document.getElementById("lucro_insumos");
-    const el_lucro = document.getElementById("lucro_valor");
-    const card = document.getElementById("lucroCard");
-    if(el_ent) el_ent.textContent=ent.toFixed(2);
-    if(el_desp) el_desp.textContent=desp.toFixed(2);
-    if(el_yoga) el_yoga.textContent=yoga.toFixed(2);
-    if(el_ins) el_ins.textContent=ins.toFixed(2);
-    if(el_lucro){ el_lucro.textContent=lucro.toFixed(2); }
-    if(card){ card.className="lucro-card "+(lucro>=0?"lucro-pos":"lucro-neg"); }
+    const set=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v.toFixed(2); };
+    set("lucro_entradas",ent); set("lucro_despesas",desp); set("lucro_yoga",yoga); set("lucro_insumos",ins); set("lucro_valor",lucro);
+    const card=document.getElementById("lucroCard");
+    if(card) card.className="lucro-card "+(lucro>=0?"lucro-pos":"lucro-neg");
   }).catch(err=>console.warn("Lucro calc error:",err));
 }
 
